@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Who takes the group photo? · Zhe SHUAI</title>
+  <meta name="description" content="The person who takes the photos is often missing from them. That’s one reason I think tiny drones will find a place in everyday life.">
+  <meta name="author" content="Zhe SHUAI">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://zheshuai0052.github.io/blog/micro-drones.html">
+  <link rel="icon" type="image/svg+xml" href="../art/bot.svg">
+  <link rel="alternate" type="application/rss+xml" href="feed.xml" title="Zhe SHUAI · Blog">
+  <link rel="stylesheet" href="../home.css">
+  <script src="../home.js"></script>
+  <link id="pixel-style" rel="stylesheet" href="../pixel.css">
+  <link rel="stylesheet" href="../switch.css">
+  <script src="../switch.js"></script>
+  <script defer src="../world.js"></script>
+</head>
+<body>
+  <button type="button" role="switch" id="view-switch" aria-checked="true" aria-label="Pixel view">
+    <span class="switch-track" aria-hidden="true">
+      <span class="switch-thumb"></span>
+      <span class="switch-option professional-option">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="2" y="7" width="20" height="14" rx="3"/>
+          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12c5 2 15 2 20 0M12 12v3"/>
+        </svg>
+        <span class="en" lang="en">Pro<span class="full-label">fessional</span></span><span class="zh" lang="zh-CN">专业版</span>
+      </span>
+      <span class="switch-option pixel-option">
+        <svg viewBox="0 0 24 16" class="gamepad" fill="currentColor" stroke="none" shape-rendering="crispEdges">
+          <path fill-rule="evenodd" d="M4 0h5v2h6V0h5v2h2v4h2v8h-2v2h-4v-2h-2v-2H8v2H6v2H2v-2H0V6h2V2h2zM5 4v2H3v2h2v2h2V8h2V6H7V4zm13 0v2h2V4zm-3 3v2h2V7z"/>
+        </svg>
+        <span class="en" lang="en">Pixel</span><span class="zh" lang="zh-CN">像素版</span>
+      </span>
+    </span>
+  </button>
+  <canvas id="cursor-trail" aria-hidden="true"></canvas>
+  <main class="post-shell">
+    <header class="post-bar">
+      <a class="mark post-link" href="../index.html"><img class="sprite pixel-only" src="../art/bot.svg" alt=""><span class="pixel-only wordmark">Zhe.exe</span><span class="pro-only wordmark">Zhe SHUAI</span><span class="initials">ZS</span></a>
+      <div class="settings"><button id="lang" aria-label="切换为中文"><span lang="en" class="en">中文</span><span lang="zh-CN" class="zh">EN</span></button>
+        <button id="theme" aria-label="Dark mode" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A9 9 0 0 1 9.8 3.4a9 9 0 1 0 10.8 10.8Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4m0-15.6-1.4 1.4M5.6 18.4l-1.4 1.4"/></svg>
+        <img class="moon" src="../art/moon.svg" alt="" aria-hidden="true"><img class="sun" src="../art/sun.svg" alt="" aria-hidden="true"></button></div>
+    </header>
+    <div class="post-meta"><a class="post-link" href="../index.html#blog">← <span class="en" lang="en">All posts</span><span class="zh" lang="zh-CN">所有文章</span></a><time datetime="2026-12-24"><span class="en" lang="en">Dec 24, 2026</span><span class="zh" lang="zh-CN">2026 年 12 月 24 日</span></time></div>
+    <article class="post-body">
+      <h1><span class="en" lang="en">Who takes the group photo?</span><span class="zh" lang="zh-CN">合照里总少了拍照的人</span></h1>
+      <div class="en" lang="en"><p>The person who takes the photos is often missing from them. That’s one reason I think tiny drones will find a place in everyday life.</p>
+<p>Imagine a few friends walking along a ridge. Someone turns around to tell a joke. The people up front slow down, the ones behind catch up, and for a second everyone is in the same frame, laughing. By the time you’ve handed someone a phone, the moment is gone.</p>
+<p>You can set a timer and get everyone in the picture. What I’d like to keep is the second before anyone thinks to pose.</p>
+<h2>“Get a shot of us walking together”</h2>
+<p>That’s all I’d want to say to a little flying camera. I’d want to keep talking to my friends.</p>
+<p>I’m working on an aerial photography agent, and I keep coming back to the word <em>together</em>. A drone could track me perfectly and still miss the shot. If I walk ahead, the camera needs to let me get smaller so you can see the friend behind me, bent over laughing. It might move sideways a little. It might get a better picture by staying right where it is.</p>
+<p>That’s what draws me to embodied AI. A camera can change what it sees by moving. But in doing so, it can also change the very thing I wanted it to capture. If everyone turns to look at the drone, I’ve lost the photo.</p>
+<h2>Would I take it along next time?</h2>
+<p>I’m following work on autonomous flight by teams like <a href="https://diffrobot.com/">Differential Robotics</a>. The test I care about is what happens on an ordinary weekend. Would I put a drone in my pocket for a walk even if I had no plans to take pictures?</p>
+<p>I can imagine using one to check my form on a tennis court or to look at the roof of an architectural model from the angle of a neighboring building. In both cases I want to see something from a spot where I can’t easily put my eyes or my phone.</p>
+<p>For me to bring it along, it needs to be quiet enough to talk over. The people around me should know when it’s recording and be able to ask it to stop. And when someone walks into the frame who doesn’t want to be filmed, I’d rather the drone miss the shot.</p>
+<p>I think tiny drones will become everyday companions. The first photo I’d want from mine is that group of friends on the ridge. Years later, I’d like to look at it and have to think for a moment about who took it.</p>
+</div><div class="zh" lang="zh-CN"><p>我相信微型无人机会走进普通人的日常生活。一个很小的理由是，我希望那个总在帮大家拍照的人，也能出现在照片里。</p>
+<p>想象一下，几个朋友走在山脊上。有人回头讲了个笑话，前面的人慢下来，后面的人刚好跟上。那一瞬间，所有人都在笑，也刚好都在画面里。等你把手机递给谁，这一刻已经过去了。</p>
+<p>用倒计时当然能拍一张人齐的合照。可我想留下的，恰好是大家还没想起来要摆姿势的那一秒。</p>
+<h2>“帮我们拍一段一起走路的画面”</h2>
+<p>我希望对一台微型无人机说完这句话，就能接着和朋友聊天。</p>
+<p>最近在做自主航拍智能体，我常常琢磨这句话里的“一起”。一架无人机可以把我跟得很准，却完全拍错了。假如我往前多走了几步，镜头就该允许我在画面里变小一点，好让人看到后面那个笑得弯下腰的朋友。也许它得往旁边挪一点，也许停在原地反而拍得更好。</p>
+<p>这件事让我觉得具身智能特别有意思。相机可以通过移动改变自己看到的东西，可它一动，眼前的事也可能跟着变了。要是大家都扭头去看无人机，我想拍的那张照片就没了。</p>
+<h2>下一次出门，还会带上它吗？</h2>
+<p>我在关注<a href="https://diffrobot.com/">微分智飞</a>等团队在自主飞行上的工作。对我来说，判断微型无人机能不能走进日常生活，有个很简单的办法。找一个再普通不过的周末，出门散步，没打算拍任何东西，我还会顺手把它揣进口袋吗？</p>
+<p>打网球时，我想从侧面看自己发球的动作。做建筑模型时，我想从对面那栋楼的窗口望过来，看看自己设计的屋顶。这样的时刻，我需要的视角往往离我不远，只是眼睛和手机都很难放到那个位置。</p>
+<p>我愿意常带它出门，还有几个前提。它得足够安静，让人能照常聊天。身边的人得知道它什么时候在拍，也能随时叫停。遇到不愿入镜的路人，我宁愿它错过这次拍摄。</p>
+<p>我相信有一天，微型无人机会成为很多人出门时随手带上的东西。我最想让它拍的第一张照片，还是山脊上那群笑着的朋友。希望很多年后翻到这张照片，大家得想一会儿，才想得起来当时是谁拍的。</p>
+</div>
+    </article>
+    <div class="post-end"><a class="post-link" href="../index.html#blog">← <span class="en" lang="en">All posts</span><span class="zh" lang="zh-CN">所有文章</span></a><a href="feed.xml">RSS</a></div>
+  </main>
+</body>
+</html>

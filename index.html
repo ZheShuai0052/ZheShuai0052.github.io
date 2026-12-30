@@ -1,1327 +1,463 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-      name="description"
-      content="Zhe SHUAI is an undergraduate researcher at Shanghai Jiao Tong University working on world models, 3D scene reconstruction, trustworthy AI, and AI agents."
-    >
-    <title>Zhe SHUAI</title>
-    <style>
-      :root {
-        --paper: #f7f5ee;
-        --paper-strong: #fffdf8;
-        --ink: #191919;
-        --muted: #6b665d;
-        --line: #d8d1c3;
-        --cyan: #2a7f8f;
-        --green: #2e704f;
-        --amber: #a76d23;
-        --rose: #8f4d50;
-        --shadow: 0 24px 70px rgba(34, 31, 24, 0.12);
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        color: var(--ink);
-        background:
-          linear-gradient(90deg, rgba(42, 127, 143, 0.07) 0 1px, transparent 1px 100%),
-          linear-gradient(180deg, rgba(42, 127, 143, 0.05) 0 1px, transparent 1px 100%),
-          var(--paper);
-        background-size: 44px 44px;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        line-height: 1.58;
-      }
-
-      #cursor-trail {
-        position: fixed;
-        inset: 0;
-        z-index: 50;
-        width: 100vw;
-        height: 100vh;
-        pointer-events: none;
-        background: transparent;
-        mix-blend-mode: multiply;
-      }
-
-      a {
-        color: inherit;
-        text-underline-offset: 0.18em;
-      }
-
-      a:hover {
-        color: var(--cyan);
-      }
-
-      .layout {
-        display: grid;
-        grid-template-columns: 280px minmax(0, 1fr);
-        min-height: 100vh;
-      }
-
-      .rail {
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        gap: 34px;
-        padding: 46px 34px;
-        border-right: 1px solid var(--line);
-        background: rgba(255, 253, 248, 0.72);
-        backdrop-filter: blur(16px);
-      }
-
-      .mark {
-        font-family: Georgia, "Times New Roman", serif;
-      }
-
-      .mark a {
-        text-decoration: none;
-      }
-
-      .mark strong {
-        display: block;
-        font-size: 28px;
-        line-height: 1.02;
-        letter-spacing: 0;
-      }
-
-      .mark span {
-        display: block;
-        margin-top: 10px;
-        color: var(--muted);
-        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-        font-size: 13px;
-        line-height: 1.45;
-      }
-
-      .nav {
-        display: grid;
-        gap: 9px;
-      }
-
-      .nav a {
-        width: fit-content;
-        color: var(--muted);
-        font-size: 13px;
-        font-weight: 650;
-        letter-spacing: 0.06em;
-        text-decoration: none;
-        text-transform: uppercase;
-      }
-
-      .nav a:hover {
-        color: var(--ink);
-      }
-
-      .rail-contact {
-        margin-top: auto;
-        display: grid;
-        gap: 9px;
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      .rail-contact a {
-        width: fit-content;
-      }
-
-      main {
-        min-width: 0;
-      }
-
-      section {
-        border-bottom: 1px solid var(--line);
-        scroll-margin-top: 24px;
-      }
-
-      .wrap {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 72px 56px;
-      }
-
-      .hero {
-        min-height: 100vh;
-        display: grid;
-        align-items: center;
-      }
-
-      .hero .wrap {
-        width: 100%;
-        padding-top: 48px;
-        padding-bottom: 48px;
-      }
-
-      .hero-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.04fr) minmax(300px, 0.72fr);
-        gap: 46px;
-        align-items: center;
-      }
-
-      .eyebrow {
-        margin: 0 0 20px;
-        color: var(--green);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      h1,
-      h2,
-      h3 {
-        margin: 0;
-        font-family: Georgia, "Times New Roman", serif;
-        font-weight: 700;
-        letter-spacing: 0;
-      }
-
-      h1 {
-        max-width: 760px;
-        font-size: clamp(48px, 8vw, 104px);
-        line-height: 0.92;
-      }
-
-      .lead {
-        max-width: 760px;
-        margin: 28px 0 0;
-        color: #332f29;
-        font-size: clamp(19px, 2.1vw, 29px);
-        line-height: 1.28;
-      }
-
-      .summary {
-        max-width: 750px;
-        margin: 26px 0 0;
-        color: var(--muted);
-        font-size: 16px;
-      }
-
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        margin-top: 32px;
-      }
-
-      .button {
-        display: inline-flex;
-        min-height: 44px;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 16px;
-        border: 1px solid var(--ink);
-        color: var(--ink);
-        background: var(--ink);
-        color: var(--paper-strong);
-        font-size: 14px;
-        font-weight: 760;
-        text-decoration: none;
-      }
-
-      .button.secondary {
-        border-color: var(--line);
-        background: rgba(255, 253, 248, 0.72);
-        color: var(--ink);
-      }
-
-      .hero-visual {
-        margin: 0;
-        border: 1px solid var(--line);
-        background: var(--paper-strong);
-        box-shadow: var(--shadow);
-      }
-
-      .hero-visual img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 3 / 4;
-        object-fit: cover;
-        object-position: center top;
-      }
-
-      .metrics {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1px;
-        margin-top: 42px;
-        border: 1px solid var(--line);
-        background: var(--line);
-      }
-
-      .metric {
-        min-height: 124px;
-        padding: 22px;
-        background: rgba(255, 253, 248, 0.86);
-      }
-
-      .metric strong {
-        display: block;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 34px;
-        line-height: 1;
-      }
-
-      .metric span {
-        display: block;
-        margin-top: 10px;
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      .section-head {
-        display: grid;
-        grid-template-columns: 220px minmax(0, 1fr);
-        gap: 34px;
-        align-items: start;
-        margin-bottom: 34px;
-      }
-
-      .section-kicker {
-        color: var(--green);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      h2 {
-        font-size: clamp(30px, 4.2vw, 54px);
-        line-height: 1;
-      }
-
-      .section-intro {
-        margin: 16px 0 0;
-        max-width: 760px;
-        color: var(--muted);
-      }
-
-      .section-subtitle {
-        margin: 12px 0 0;
-        color: var(--green);
-        font-size: 13px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .focus-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1px;
-        border: 1px solid var(--line);
-        background: var(--line);
-      }
-
-      .focus-item {
-        min-height: 260px;
-        padding: 26px;
-        background: rgba(255, 253, 248, 0.86);
-      }
-
-      .focus-item h3 {
-        font-size: 24px;
-        line-height: 1.12;
-      }
-
-      .focus-item p {
-        margin: 16px 0 0;
-        color: var(--muted);
-        font-size: 15px;
-      }
-
-      .focus-index {
-        display: block;
-        margin-bottom: 36px;
-        color: var(--amber);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-      }
-
-      .work-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px;
-      }
-
-      .project-thumb {
-        margin: 14px 0 0;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: rgba(255, 253, 248, 0.9);
-      }
-
-      .project-thumb img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        background: #fff;
-      }
-
-      .project-thumb figcaption {
-        padding: 10px 12px;
-        border-top: 1px solid var(--line);
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      .project-card {
-        display: flex;
-        min-height: 100%;
-        flex-direction: column;
-        padding: 22px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: rgba(255, 253, 248, 0.9);
-        box-shadow: 0 18px 46px rgba(34, 31, 24, 0.08);
-      }
-
-      .project-body {
-        display: flex;
-        flex: 1;
-        flex-direction: column;
-      }
-
-      .project-card.with-media .project-body {
-        display: flex;
-        flex: 1;
-        flex-direction: column;
-      }
-
-      .project-card.with-media .project-thumb {
-        width: 100%;
-        height: 168px;
-      }
-
-      .project-body h3 {
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 19px;
-        line-height: 1.24;
-      }
-
-      .project-body p {
-        display: -webkit-box;
-        margin: 14px 0 0;
-        overflow: hidden;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.5;
-        max-height: 6em;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 4;
-      }
-
-      .project-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 14px;
-      }
-
-      .project-link {
-        display: inline-flex;
-        min-height: 34px;
-        align-items: center;
-        justify-content: center;
-        padding: 6px 11px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: rgba(255, 253, 248, 0.72);
-        color: var(--muted);
-        font-size: 13px;
-        font-weight: 760;
-        text-decoration: none;
-      }
-
-      .project-link:hover {
-        border-color: rgba(42, 127, 143, 0.48);
-        color: var(--cyan);
-      }
-
-      .project-status {
-        width: fit-content;
-        margin-bottom: 12px;
-        padding: 6px 10px;
-        border: 1px solid rgba(42, 127, 143, 0.28);
-        border-radius: 999px;
-        background: rgba(255, 253, 248, 0.9);
-        color: var(--cyan);
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-      }
-
-      .project-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: auto;
-        padding-top: 14px;
-      }
-
-      .project-tags span {
-        padding: 5px 8px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        color: var(--muted);
-        background: rgba(255, 253, 248, 0.72);
-        font-size: 11px;
-        font-weight: 720;
-      }
-
-      .list {
-        display: grid;
-        gap: 22px;
-      }
-
-      .experience-block + .experience-block {
-        margin-top: 44px;
-      }
-
-      .subsection-title {
-        margin-bottom: 18px;
-        color: var(--green);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 13px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .item {
-        display: grid;
-        grid-template-columns: 180px minmax(0, 1fr);
-        gap: 30px;
-        padding: 0 0 22px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .item:last-child {
-        border-bottom: 0;
-        padding-bottom: 0;
-      }
-
-      .meta {
-        color: var(--muted);
-        font-size: 13px;
-        font-weight: 750;
-        letter-spacing: 0.08em;
-      }
-
-      .item h3 {
-        font-size: 24px;
-        line-height: 1.18;
-      }
-
-      .item p {
-        margin: 10px 0 0;
-        color: var(--muted);
-      }
-
-      .item ul {
-        margin: 12px 0 0;
-        padding-left: 19px;
-        color: var(--muted);
-      }
-
-      .item li + li {
-        margin-top: 8px;
-      }
-
-      .split {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 44px;
-      }
-
-      .compact-list {
-        display: grid;
-        gap: 14px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .compact-list li {
-        padding-top: 14px;
-        border-top: 1px solid var(--line);
-      }
-
-      .compact-list strong {
-        display: block;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 20px;
-        line-height: 1.15;
-      }
-
-      .compact-list span {
-        display: block;
-        margin-top: 5px;
-        color: var(--muted);
-        font-size: 14px;
-      }
-
-      .contact-panel {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 260px;
-        gap: 34px;
-        align-items: end;
-        padding: 34px;
-        border: 1px solid var(--line);
-        background: rgba(255, 253, 248, 0.86);
-      }
-
-      .contact-panel p {
-        margin: 14px 0 0;
-        max-width: 680px;
-        color: var(--muted);
-      }
-
-      .contact-links {
-        display: grid;
-        gap: 10px;
-        justify-items: stretch;
-      }
-
-      .contact-links .button {
-        width: 100%;
-      }
-
-      .footer {
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      @media (max-width: 980px) {
-        section {
-          scroll-margin-top: 118px;
-        }
-
-        .layout {
-          display: block;
-        }
-
-        .rail {
-          position: sticky;
-          z-index: 5;
-          height: auto;
-          gap: 16px;
-          padding: 16px 22px;
-          border-right: 0;
-          border-bottom: 1px solid var(--line);
-        }
-
-        .mark span,
-        .rail-contact {
-          display: none;
-        }
-
-        .mark strong {
-          font-size: 22px;
-        }
-
-        .nav {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px 14px;
-          overflow-x: visible;
-          padding-bottom: 0;
-        }
-
-        .nav a {
-          flex: 0 0 auto;
-          font-size: 12px;
-        }
-
-        .wrap {
-          padding: 58px 24px;
-        }
-
-        .hero {
-          min-height: auto;
-        }
-
-        .hero-grid,
-        .section-head,
-        .item,
-        .split,
-        .contact-panel {
-          grid-template-columns: 1fr;
-        }
-
-        .hero-visual {
-          order: -1;
-        }
-
-        .hero-visual img {
-          aspect-ratio: 3 / 4;
-        }
-
-        .metrics,
-        .focus-grid,
-        .work-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-
-      @media (max-width: 620px) {
-        .wrap {
-          padding: 46px 18px;
-        }
-
-        h1 {
-          font-size: 52px;
-        }
-
-        .lead {
-          font-size: 21px;
-        }
-
-        .hero-actions {
-          display: grid;
-        }
-
-        .button {
-          width: 100%;
-        }
-
-        .metrics,
-        .focus-grid,
-        .work-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .project-card.with-media .project-thumb {
-          height: 150px;
-        }
-
-        .metric,
-        .focus-item {
-          min-height: auto;
-        }
-
-        .contact-panel {
-          padding: 24px;
-        }
-      }
-
-      @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-        #cursor-trail {
-          display: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <canvas id="cursor-trail" aria-hidden="true"></canvas>
-    <div class="layout">
-      <aside class="rail" aria-label="Site navigation">
-        <div class="mark">
-          <a href="#top">
-            <strong>Zhe SHUAI</strong>
-            <span>World models, 3D reconstruction, trustworthy AI, and AI agents.</span>
-          </a>
-        </div>
-        <nav class="nav">
-          <a href="#research">Research</a>
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#education">Education</a>
-          <a href="#honors">Honors</a>
-          <a href="#contact">Contact</a>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zhe SHUAI</title>
+  <meta name="description" content="Zhe Shuai studies embodied AI at Shanghai Jiao Tong University and the University of Hong Kong, working on aerial photography agents and Robot-Use Agents.">
+  <meta name="author" content="Zhe Shuai">
+  <meta name="theme-color" content="#141315">
+  <meta property="og:title" content="Zhe SHUAI">
+  <meta property="og:image" content="assets/zhe-shuai-portrait.webp">
+  <link rel="icon" type="image/svg+xml" href="art/bot.svg">
+  <link rel="alternate" type="application/rss+xml" href="blog/feed.xml" title="Zhe SHUAI · Blog">
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js"></script>
+  <link id="pixel-style" rel="stylesheet" href="pixel.css">
+  <link rel="stylesheet" href="switch.css">
+  <script src="switch.js"></script>
+  <script defer src="world.js"></script>
+</head>
+<body>
+  <button type="button" role="switch" id="view-switch" aria-checked="true" aria-label="Pixel view">
+    <span class="switch-track" aria-hidden="true">
+      <span class="switch-thumb"></span>
+      <span class="switch-option professional-option">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="2" y="7" width="20" height="14" rx="3"/>
+          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12c5 2 15 2 20 0M12 12v3"/>
+        </svg>
+        <span class="en" lang="en">Pro<span class="full-label">fessional</span></span><span class="zh" lang="zh-CN">专业版</span>
+      </span>
+      <span class="switch-option pixel-option">
+        <svg viewBox="0 0 24 16" class="gamepad" fill="currentColor" stroke="none" shape-rendering="crispEdges">
+          <path fill-rule="evenodd" d="M4 0h5v2h6V0h5v2h2v4h2v8h-2v2h-4v-2h-2v-2H8v2H6v2H2v-2H0V6h2V2h2zM5 4v2H3v2h2v2h2V8h2V6H7V4zm13 0v2h2V4zm-3 3v2h2V7z"/>
+        </svg>
+        <span class="en" lang="en">Pixel</span><span class="zh" lang="zh-CN">像素版</span>
+      </span>
+    </span>
+  </button>
+  <canvas id="cursor-trail" aria-hidden="true"></canvas>
+  <a class="skip" href="#main"><span lang="en" class="en">Skip to content</span><span lang="zh-CN" class="zh">跳至正文</span></a>
+  <div class="layout">
+    <header class="mast" id="site-header">
+      <div class="topbar">
+        <a class="mark" href="#top" aria-label="Zhe SHUAI"><img class="sprite pixel-only" src="art/bot.svg" alt="" aria-hidden="true"><span class="pixel-only wordmark">Zhe<span class="extension">.exe</span></span><span class="pro-only wordmark">Zhe SHUAI</span><span class="initials">ZS</span></a>
+        <p class="tagline"><span lang="en" class="en">Embodied AI</span><span lang="zh-CN" class="zh">具身智能</span></p>
+        <nav id="navigation" aria-label="Sections"><div class="nav-half"><a href="#top"><span lang="en" class="en">About</span><span lang="zh-CN" class="zh">简介</span></a><a href="#news"><span lang="en" class="en">News</span><span lang="zh-CN" class="zh">动态</span></a><a href="#papers"><span lang="en" class="en"><span class="pro-only">Publications</span><span class="pixel-only">Papers</span></span><span lang="zh-CN" class="zh">论文</span></a><a href="#work"><span lang="en" class="en"><span class="pro-only">Research Projects</span><span class="pixel-only">Projects</span></span><span lang="zh-CN" class="zh">研究项目</span></a></div><div class="nav-half"><a href="#education"><span lang="en" class="en">Education</span><span lang="zh-CN" class="zh">教育</span></a><a href="#honors"><span lang="en" class="en"><span class="pro-only">Honors &amp; Awards</span><span class="pixel-only">Awards</span></span><span lang="zh-CN" class="zh">荣誉与奖项</span></a><a href="#experience"><span lang="en" class="en">Experience</span><span lang="zh-CN" class="zh">经历</span></a><a href="#blog"><span lang="en" class="en">Blog</span><span lang="zh-CN" class="zh">博客</span></a></div>
         </nav>
-        <div class="rail-contact">
-          <a href="mailto:shuaizhe@sjtu.edu.cn">shuaizhe@sjtu.edu.cn</a>
-          <a href="assets/Zhe_SHUAI_CV.pdf">Download CV</a>
-          <span>Last updated June 2026</span>
+        <div class="rail-footer">
+        <a class="cv-link" href="cv.html"><span lang="en" class="en">Curriculum vitae</span><span lang="zh-CN" class="zh">在线简历</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <p><span lang="en" class="en">Updated December 2026</span><span lang="zh-CN" class="zh">更新于 2026 年 12 月</span></p>
+      </div>
+        <div class="settings"><button id="mail" aria-label="Copy email address"><img class="sprite" src="art/mail.svg" alt="" aria-hidden="true"></button><button id="lang" aria-label="切换为中文"><span lang="en" class="en">中文</span><span lang="zh-CN" class="zh">EN</span></button>
+        <button id="theme" aria-label="Dark mode" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A9 9 0 0 1 9.8 3.4a9 9 0 1 0 10.8 10.8Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4m0-15.6-1.4 1.4M5.6 18.4l-1.4 1.4"/></svg>
+        <img class="moon" src="art/moon.svg" alt="" aria-hidden="true"><img class="sun" src="art/sun.svg" alt="" aria-hidden="true"></button><button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="name">
+        <canvas id="vista" aria-hidden="true"></canvas>
+        <div class="world">
+        <div class="intro">
+          <div class="eyeline"><span aria-hidden="true" class="hearts"><img class="sprite" src="art/heart.svg" alt="" aria-hidden="true"><img class="sprite" src="art/heart.svg" alt="" aria-hidden="true"><img class="sprite" src="art/heart.svg" alt="" aria-hidden="true"></span><span class="en" lang="en">Embodied AI</span><span class="zh" lang="zh-CN">具身智能</span></div>
+          <h1 id="name">Zhe SHUAI</h1>
+          <div class="bio">
+            <p class="en" lang="en">I’m an undergraduate at <a href="https://www.sjtu.edu.cn/">Shanghai Jiao Tong University</a>, studying Computer Science and Technology alongside Architecture. I currently work as a research assistant at the <a href="https://www.hku.hk/">University of Hong Kong</a> (HKU) with Prof. Yanchao Yang.</p>
+            <p class="zh" lang="zh-CN">我是<a href="https://www.sjtu.edu.cn/">上海交通大学</a>本科生，同时学习计算机科学与技术和建筑学。目前我在<a href="https://www.hku.hk/">香港大学</a>担任研究助理，跟随 Yanchao Yang 教授开展研究。</p>
+            <div id="research"></div>
+            <p class="en" lang="en">My research focuses on <strong>embodied AI</strong>. I’m building a <a href="#photography">drone photography agent</a> and studying how <a href="#rua-svg">Robot-Use Agents (RUA)</a> can learn from SVG paths.</p>
+            <p class="zh" lang="zh-CN">我的研究方向是<strong>具身智能</strong>。目前我在开发<a href="#photography">自主航拍智能体</a>，同时研究如何把机器人示范轨迹表示为 SVG，供 <a href="#rua-svg">Robot-Use Agents（RUA）</a>学习。</p>
+          </div>
+          <div class="hero-actions">
+            <a class="button primary cv-link" href="cv.html"><img class="sprite pixel-only" src="art/paper.svg" alt="" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg><span lang="en" class="en">View CV</span><span lang="zh-CN" class="zh">在线简历</span></a>
+            <div class="social">
+              <a href="https://github.com/ZheShuai0052" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="solid"><path d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.4 1a2.4 2.4 0 0 1 .7-1.5c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1a4.5 4.5 0 0 1 1.2 3.1c0 4.4-2.7 5.4-5.3 5.7.4.3.8 1.1.8 2.1v3.1c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
+              <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=mCbXxbEAAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></svg>Google Scholar</a>
+              <a title="Computer science bibliography" href="https://dblp.uni-trier.de/pid/440/2193.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-7-2-10-2v15c3 0 7 0 10 2 3-2 7-2 10-2V4c-3 0-7 0-10 2v15"/></svg>DBLP</a>
+            </div>
+          </div>
         </div>
-      </aside>
-
-      <main>
-        <section class="hero" id="top">
-          <div class="wrap">
-            <div class="hero-grid">
-              <div>
-                <p class="eyebrow">Shanghai Jiao Tong University</p>
-                <h1>Zhe SHUAI</h1>
-                <p class="lead">Undergraduate Researcher</p>
-                <p class="summary">
-                  I am a Bachelor of Architecture student at Shanghai Jiao Tong University,
-                  with a minor in Computer Science and Technology and graduate-level training
-                  through the MITx MicroMasters Program in Statistics and Data Science.
-                </p>
-                <p class="summary">
-                  <strong>My research interests focus on World Models, 3D Vision, and Embodied AI.</strong>
-                </p>
-                <div class="hero-actions">
-                  <a class="button" href="mailto:shuaizhe@sjtu.edu.cn">Email me</a>
-                  <a class="button secondary" href="assets/Zhe_SHUAI_CV.pdf">Download CV</a>
-                </div>
+        <div class="stage">
+          <a class="island figure" href="assets/zhe-shuai-portrait.webp" aria-label="View portrait of Zhe Shuai" title="View portrait">
+            <img class="character" src="art/island.png" width="1391" height="1131" fetchpriority="high" alt="Zhe Shuai">
+          </a>
+          <div id="flight" aria-hidden="true"><div class="drone"><img class="sprite" src="art/drone.svg" alt="" aria-hidden="true"><i></i><i></i></div></div>
+          <button class="coin coin-1" aria-label="Collect coin 1"><img class="sprite" src="art/coin.svg" alt="" aria-hidden="true"></button><button class="coin coin-2" aria-label="Collect coin 2"><img class="sprite" src="art/coin.svg" alt="" aria-hidden="true"></button><button class="coin coin-3" aria-label="Collect coin 3"><img class="sprite" src="art/coin.svg" alt="" aria-hidden="true"></button>
+          <img class="starlet s1" src="art/spark.svg" alt="" aria-hidden="true"><img class="starlet s2" src="art/spark.svg" alt="" aria-hidden="true"><img class="starlet s3" src="art/spark.svg" alt="" aria-hidden="true">
+          <div id="bonus" hidden>+1 UP</div>
+          <span class="sr-only" id="score" role="status"></span>
+        </div></div><figure class="hero-visual"><img src="assets/zhe-shuai-portrait.webp" width="933" height="1400" fetchpriority="high" alt="Zhe Shuai"></figure>
+      </section>
+      <section id="news">
+        <div class="section-head"><h2><img class="section-icon" src="art/star.svg" alt="" aria-hidden="true"><span lang="en" class="en">News</span><span lang="zh-CN" class="zh">近期动态</span></h2></div>
+        <ul class="news">
+          <li><time datetime="2026-12-21"><span lang="en" class="en">Dec 2026</span><span lang="zh-CN" class="zh">2026.12</span></time>
+            <p class="en">Our <a href="#momainf">MoMaInf</a> technical report is now available on <a href="https://arxiv.org/abs/2612.35350">arXiv</a>.</p>
+            <p class="zh">我参与撰写的 <a href="#momainf">MoMaInf</a> 技术报告已在 <a href="https://arxiv.org/abs/2612.35350">arXiv</a> 公开。</p>
+          </li>
+          <li><time datetime="2026-12"><span lang="en" class="en">Dec 2026</span><span lang="zh-CN" class="zh">2026.12</span></time>
+            <p class="en"><strong>WSDM 2027</strong> accepted our short paper on <a href="#long-context">synthesizing long-context training data</a>.</p>
+            <p class="zh">我们关于<a href="#long-context">长上下文训练数据合成</a>的工作被 <strong>WSDM 2027</strong> 录用为短文。</p>
+          </li>
+          <li id="chi-2027"><time datetime="2026-12"><span lang="en" class="en">Dec 2026</span><span lang="zh-CN" class="zh">2026.12</span></time>
+            <p class="en">Our full paper on <a href="#lasermorph">LaserMorph</a> was accepted at <strong>CHI 2027</strong> (<a href="https://www.ccf.org.cn/Academic_Evaluation/HCIAndPC/zgjsjxhtjgjxshy/al/2017-04-25/592134.shtml" target="_blank" rel="noopener">CCF A</a>).</p>
+            <p class="zh"><a href="#lasermorph">LaserMorph</a> 获 <strong>CHI 2027</strong>（<a href="https://www.ccf.org.cn/Academic_Evaluation/HCIAndPC/zgjsjxhtjgjxshy/al/2017-04-25/592134.shtml" target="_blank" rel="noopener">CCF A 类</a>）长文录用。</p>
+          </li>
+          <li><time datetime="2026-11"><span lang="en" class="en">Nov 2026</span><span lang="zh-CN" class="zh">2026.11</span></time>
+            <p class="en">I joined the <a href="#experience">University of Hong Kong</a> as a research assistant with Prof. Yanchao Yang.</p>
+            <p class="zh">我加入<a href="#experience">香港大学</a>，担任 Yanchao Yang 教授的研究助理。</p>
+          </li>
+          <li><time datetime="2026-08"><span lang="en" class="en">Aug 2026</span><span lang="zh-CN" class="zh">2026.08</span></time>
+            <p class="en"><a href="https://doi.org/10.1145/3830397.3841879">LaserMorph</a> was accepted as a poster at <strong>UIST 2026</strong>.</p>
+            <p class="zh"><a href="https://doi.org/10.1145/3830397.3841879">LaserMorph</a> 获 <strong>UIST 2026</strong> 海报录用。</p>
+          </li>
+        </ul>
+      </section>
+      <section id="papers">
+        <div class="section-head">
+          <h2><img class="section-icon" src="art/paper.svg" alt="" aria-hidden="true"><span lang="en" class="en">Publications &amp; Preprints</span><span lang="zh-CN" class="zh">论文与预印本</span></h2>
+          <button class="summary-switch" id="summaries" aria-expanded="false" aria-controls="publications">
+            <span class="closed"><span lang="en" class="en">Show summaries</span><span lang="zh-CN" class="zh">展开摘要</span></span>
+            <span class="opened"><span lang="en" class="en">Hide summaries</span><span lang="zh-CN" class="zh">收起摘要</span></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div id="publications">
+          <article id="momainf" class="publication">
+            <a class="figure" href="assets/projects/momainf-overview.webp" target="_blank" rel="noopener">
+              <img src="assets/projects/momainf-overview.webp" alt="MoMaInf system overview from the technical report" loading="lazy">
+            </a>
+            <div class="paper-info">
+              <h3 lang="en"><a href="https://arxiv.org/abs/2612.35350" target="_blank" rel="noopener">Project MoMaInf: Towards Scaling and Standardizing Sandbox Infrastructure for Embodied Agents</a></h3>
+              <p class="authors"><span class="short">Congsheng Xu, Mingzhe Ye, Xiaoqian Wu, …, <strong>Zhe Shuai</strong>, …, Xiaokang Yang</span><span class="full" hidden>Congsheng Xu, Mingzhe Ye, Xiaoqian Wu, Zhihong Liu, Xiangcheng Liu, Chengrui Wu, Jianbo Zhou, Yaping Li, Yiqing Wang, Haotian He, Yi Yang, Yiyang Chen, Shuai Chen, Ziheng Xi, Jiacheng Li, Wei Xiao, Yiming Chen, Jiachun Jin, Zetong Zhou, Yifan Han, <strong>Zhe Shuai</strong>, Yitian Liu, Zhaohui Yang, Xinyan Le, Yanming Shao, Junting Chen, Zhongxi Chen, Zhixuan Liang, Qixuan Zhang, Jiawei Wang, Yihong Dong, Haonan Wang, Qi Zhang, Zhisheng Zheng, Wenchao Yue, Yao Mu, Zhijie Deng, Xiaokang Yang</span>
+                <button class="authors-toggle" aria-expanded="false"><span class="closed"><span lang="en" class="en">All 38 authors</span><span lang="zh-CN" class="zh">全部 38 位作者</span></span><span class="opened"><span lang="en" class="en">Show less</span><span lang="zh-CN" class="zh">收起</span></span></button></p>
+              <p class="venue"><strong>arXiv 2026</strong> · <span lang="en" class="en">Technical report</span><span lang="zh-CN" class="zh">技术报告</span></p>
+              <div class="resources">
+                <a href="https://arxiv.org/abs/2612.35350" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://arxiv.org/pdf/2612.35350" target="_blank" rel="noopener">PDF</a>
+                <button class="bib" aria-expanded="false" aria-controls="cite-momainf">BibTeX</button>
+                <button class="abstract" aria-expanded="false" aria-controls="abstract-momainf"><span lang="en" class="en">Summary</span><span lang="zh-CN" class="zh">摘要</span></button>
               </div>
-              <figure class="hero-visual" aria-label="Portrait of Zhe Shuai">
-                <img src="assets/zhe-shuai-portrait.webp" alt="Portrait of Zhe Shuai.">
-              </figure>
+              <p class="summary" id="abstract-momainf" hidden><span lang="en" class="en">MoMaInf transfers robot demonstrations across simulated scenes. It uses physical events such as grasping and lifting to annotate actions, assign rewards, and evaluate task completion. I contributed to community support.</span><span lang="zh-CN" class="zh">MoMaInf 在不同布局的仿真场景之间迁移机器人示范动作，通过抓取、抬起等物理事件标注动作、计算奖励并评估任务完成情况。我参与了社区支持工作。</span></p>
+              <div class="citation" id="cite-momainf" hidden>
+                <button class="copy" aria-live="polite"><span lang="en" class="en">Copy</span><span lang="zh-CN" class="zh">复制</span></button>
+                <pre>@misc{xu2026momainf,
+  title = {Project {MoMaInf}: Towards Scaling and Standardizing Sandbox Infrastructure for Embodied Agents},
+  author = {Congsheng Xu and Mingzhe Ye and Xiaoqian Wu and Zhihong Liu and Xiangcheng Liu and Chengrui Wu and Jianbo Zhou and Yaping Li and Yiqing Wang and Haotian He and Yi Yang and Yiyang Chen and Shuai Chen and Ziheng Xi and Jiacheng Li and Wei Xiao and Yiming Chen and Jiachun Jin and Zetong Zhou and Yifan Han and Zhe Shuai and Yitian Liu and Zhaohui Yang and Xinyan Le and Yanming Shao and Junting Chen and Zhongxi Chen and Zhixuan Liang and Qixuan Zhang and Jiawei Wang and Yihong Dong and Haonan Wang and Qi Zhang and Zhisheng Zheng and Wenchao Yue and Yao Mu and Zhijie Deng and Xiaokang Yang},
+  year = {2026},
+  eprint = {2612.35350},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2612.35350}
+}</pre>
+              </div>
             </div>
-
-            <div class="metrics" aria-label="Selected metrics">
-              <div class="metric">
-                <strong>1/25</strong>
-                <span>Current cohort ranking at SJTU.</span>
+          </article>
+          <article id="long-context" class="publication">
+            <a class="figure art" href="assets/works/long-context.webp" target="_blank" rel="noopener">
+              <img src="assets/works/long-context.webp" alt="AI illustration of selected pages in an accordion book" loading="lazy">
+            </a>
+            <div class="paper-info">
+              <h3 lang="en">Attention-Guided Two-Stage Selection for Synthesizing Long-Context Training Data</h3>
+              <p class="authors"><strong>Zhe Shuai</strong> <span lang="en" class="en">(co-author)</span><span lang="zh-CN" class="zh">（合著者）</span></p>
+              <p class="venue"><strong>WSDM 2027</strong> · <span lang="en" class="en">Accepted short paper</span><span lang="zh-CN" class="zh">短文已录用</span></p>
+              <div class="resources">
+                <button class="abstract" aria-expanded="false" aria-controls="abstract-long-context"><span lang="en" class="en">Summary</span><span lang="zh-CN" class="zh">摘要</span></button>
               </div>
-              <div class="metric">
-                <strong>90.83</strong>
-                <span>GPA on a 100-point scale.</span>
+              <p class="summary" id="abstract-long-context" hidden><span lang="en" class="en">We use attention patterns from a language model to select source material in two stages when constructing long-context training examples.</span><span lang="zh-CN" class="zh">我们利用语言模型的注意力信息，分两个阶段筛选素材，用于合成长上下文训练样本。</span></p>
+            </div>
+          </article>
+          <article id="baddreamer" class="publication">
+            <a class="figure" href="assets/projects/baddreamer-card.webp" target="_blank" rel="noopener">
+              <img src="assets/projects/baddreamer-card.webp" alt="BadDreamer evaluation pipeline" loading="lazy">
+            </a>
+            <div class="paper-info">
+              <h3 lang="en"><a href="https://arxiv.org/abs/2606.21172" target="_blank" rel="noopener">BadDreamer: Transferable Backdoor Attacks against Video World Models for Autonomous Driving</a></h3>
+              <p class="authors"><strong>Zhe Shuai</strong><sup>*</sup>, Xiaopeng Xie<sup>*</sup>, Yikun Zeng <span class="contrib"><span lang="en" class="en">* Equal contribution</span><span lang="zh-CN" class="zh">* 共同一作</span></span></p>
+              <p class="venue"><strong>arXiv 2026</strong> · <span lang="en" class="en">Preprint</span><span lang="zh-CN" class="zh">预印本</span></p>
+              <div class="resources">
+                <a href="https://arxiv.org/abs/2606.21172" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://arxiv.org/pdf/2606.21172" target="_blank" rel="noopener">PDF</a>
+                <a href="https://zheshuai0052.github.io/BadDreamer/" target="_blank" rel="noopener"><span lang="en" class="en">Project</span><span lang="zh-CN" class="zh">项目主页</span></a>
+                <a href="https://github.com/ZheShuai0052/BadDreamer" target="_blank" rel="noopener"><span lang="en" class="en">Code</span><span lang="zh-CN" class="zh">代码</span></a>
+                <button class="bib" aria-expanded="false" aria-controls="cite-baddreamer">BibTeX</button>
+                <button class="abstract" aria-expanded="false" aria-controls="abstract-baddreamer"><span lang="en" class="en">Summary</span><span lang="zh-CN" class="zh">摘要</span></button>
               </div>
-              <div class="metric">
-                <strong>5</strong>
-                <span>recent and ongoing research projects.</span>
-              </div>
-              <div class="metric">
-                <strong>300K</strong>
-                <span>USD angel investment raised as co-founder.</span>
+              <p class="summary" id="abstract-baddreamer" hidden><span lang="en" class="en">I built an evaluation pipeline to trace how errors in a driving model’s video predictions, such as a missing rider, affect the path the vehicle plans to take.</span><span lang="zh-CN" class="zh">我搭建了端到端评测流程，追踪视频模型预测中的错误，例如漏掉一名骑手，如何影响自动驾驶车辆的路径规划。</span></p>
+              <div class="citation" id="cite-baddreamer" hidden>
+                <button class="copy" aria-live="polite"><span lang="en" class="en">Copy</span><span lang="zh-CN" class="zh">复制</span></button>
+                <pre>@misc{shuai2026baddreamer,
+  title = {{BadDreamer}: Transferable Backdoor Attacks against Video World Models for Autonomous Driving},
+  author = {Zhe Shuai and Xiaopeng Xie and Yikun Zeng},
+  year = {2026},
+  eprint = {2606.21172},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2606.21172}
+}</pre>
               </div>
             </div>
+          </article>
+          <article id="lasermorph" class="publication">
+            <a class="figure art" href="assets/works/lasermorph.webp" target="_blank" rel="noopener">
+              <img src="assets/works/lasermorph.webp" alt="AI illustration of a folded sponge" loading="lazy">
+            </a>
+            <div class="paper-info">
+              <h3 lang="en"><a href="https://doi.org/10.1145/3830397.3841879" target="_blank" rel="noopener">LaserMorph: Water-Triggered Laser Fabrication of Soft Objects from Compressed Sponge</a></h3>
+              <p class="authors">Zhiyuan Zhou, Chao Yuan, Yinuo Zhang, Xuemeng Qin, <strong>Zhe Shuai</strong>, Yiyu Chen, Shan He, Guanhong Liu</p>
+              <p class="venue"><strong>UIST 2026</strong> · <span lang="en" class="en">Poster</span><span lang="zh-CN" class="zh">海报</span></p>
+              <div class="resources">
+                <a href="https://doi.org/10.1145/3830397.3841879" target="_blank" rel="noopener">ACM DL (UIST)</a>
+                <button class="bib" aria-expanded="false" aria-controls="cite-lasermorph">BibTeX</button>
+                <button class="abstract" aria-expanded="false" aria-controls="abstract-lasermorph"><span lang="en" class="en">Summary</span><span lang="zh-CN" class="zh">摘要</span></button>
+              </div>
+              <p class="summary" id="abstract-lasermorph" hidden><span lang="en" class="en">We used laser engraving to control how different parts of a compressed sponge expand in water. The pattern engraved on a flat sheet determines its final 3D shape.</span><span lang="zh-CN" class="zh">我们通过激光雕刻控制压缩海绵各区域遇水后的膨胀程度，让平面图案决定最终的三维形态。</span></p>
+              <div class="citation" id="cite-lasermorph" hidden>
+                <button class="copy" aria-live="polite"><span lang="en" class="en">Copy</span><span lang="zh-CN" class="zh">复制</span></button>
+                <pre>@inproceedings{zhou2026lasermorph,
+  title = {{LaserMorph}: Water-Triggered Laser Fabrication of Soft Objects from Compressed Sponge},
+  author = {Zhiyuan Zhou and Chao Yuan and Yinuo Zhang and Xuemeng Qin and Zhe Shuai and Yiyu Chen and Shan He and Guanhong Liu},
+  year = {2026},
+  booktitle = {Adjunct Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology},
+  pages = {1--3},
+  doi = {10.1145/3830397.3841879}
+}</pre>
+              </div>
+            </div>
+          </article>
+          <article id="cesbench" class="publication">
+            <a class="figure" href="assets/projects/cesbench-card.webp" target="_blank" rel="noopener">
+              <img src="assets/projects/cesbench-card.webp" alt="CESBench construction engineering benchmark" loading="lazy">
+            </a>
+            <div class="paper-info">
+              <h3 lang="en"><a href="https://zheshuai0052.github.io/CESBench/" target="_blank" rel="noopener">CESBench: A Multi-Task Knowledge Benchmark for Evaluating Large Language Models in Construction Engineering Supervision</a></h3>
+              <p class="authors">Xiaopeng Xie, Xia Ran, Hao Wu, Zekai Dong, Bing Xia, Yan Jiang, Zhuolin Wang, Jing Sun, <strong>Zhe Shuai</strong>, Anran Zhu, Guanjie Zheng, Linghe Kong, Guirong Xue</p>
+              <p class="venue"><strong>2026</strong> · <span lang="en" class="en">Manuscript submitted</span><span lang="zh-CN" class="zh">已投稿</span></p>
+              <div class="resources">
+                <a href="https://zheshuai0052.github.io/CESBench/" target="_blank" rel="noopener"><span lang="en" class="en">Project</span><span lang="zh-CN" class="zh">项目主页</span></a>
+                <a href="https://github.com/ZheShuai0052/CESBench" target="_blank" rel="noopener"><span lang="en" class="en">Code</span><span lang="zh-CN" class="zh">代码</span></a>
+                <button class="abstract" aria-expanded="false" aria-controls="abstract-cesbench"><span lang="en" class="en">Summary</span><span lang="zh-CN" class="zh">摘要</span></button>
+              </div>
+              <p class="summary" id="abstract-cesbench" hidden><span lang="en" class="en">Working with Shanghai Jianke, we evaluated 18 language models on questions drawn from construction regulations and field logs and annotated by experts.</span><span lang="zh-CN" class="zh">我们与上海建科合作，从施工规范和现场日志中提炼问题，经专家标注后评估 18 种语言模型在工程监理场景中的表现。</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="work">
+        <div class="section-head">
+          <h2><img class="section-icon" src="art/bot.svg" alt="" aria-hidden="true"><span lang="en" class="en">Research Projects</span><span lang="zh-CN" class="zh">研究项目</span></h2>
+        </div>
+        <article id="survey" class="survey">
+          <a class="figure" href="assets/world-model-survey-framework.webp" target="_blank" rel="noopener"><img src="assets/world-model-survey-framework.webp" loading="lazy" alt="Four-E framework for world models in decision-making"></a>
+          <div>
+            <h3><span lang="en" class="en">World Models for Decision-Making</span><span lang="zh-CN" class="zh">面向决策的世界模型综述</span></h3>
+            <p><span lang="en" class="en">I’m leading a survey of 300 methods across seven domains. We organize them by how agents use world models to encode observations, envision outcomes, evoke possible actions, and evaluate choices.</span><span lang="zh-CN" class="zh">我正在牵头撰写一篇综述，涵盖七个领域的 300 种方法。我们根据智能体如何使用世界模型，将其作用分为编码观察、预想结果、生成动作与评估选择四类。</span></p>
           </div>
-        </section>
-
-        <section id="research">
-          <div class="wrap">
-            <div class="section-head">
-              <div class="section-kicker">Research</div>
-              <div>
-                <h2>Current Interests</h2>
-                <p class="section-intro">
-                  I focus on AI systems that perceive, predict, and adapt in the physical world,
-                  with an emphasis on reliable behavior under hidden shifts and incomplete observations.
-                </p>
-              </div>
+        </article>
+        <div class="project-list">
+          <article id="photography">
+            <h3><span lang="en" class="en">Aerial Photography Agent</span><span lang="zh-CN" class="zh">自主航拍智能体</span></h3>
+            <p><span lang="en" class="en">I’m building an agent that chooses where a drone should fly and how to frame a shot. It controls a DJI drone and camera through the Cloud API and Mobile SDK.</span><span lang="zh-CN" class="zh">我正在开发一个会自主选择拍摄位置、调整构图的航拍智能体。它通过 Cloud API 和 Mobile SDK 控制大疆无人机与相机。</span></p>
+          </article>
+          <article id="rua-svg">
+            <h3>RUA from Demo through SVG</h3>
+            <p><span lang="en" class="en">I’m investigating whether SVG paths can connect robot demonstrations to actions. I test how well an agent can read a scene, draw a trajectory, and revise it as the scene changes.</span><span lang="zh-CN" class="zh">我尝试用 SVG 路径表示机器人示范动作，研究智能体能否根据观察画出运动轨迹，并随场景变化修正轨迹。</span></p>
+          </article>
+          <article id="ctta-jepa">
+            <h3>CTTA-JEPA</h3>
+            <p><span lang="en" class="en">I use prediction errors to adapt a JEPA-based model at test time as objects move in unexpected ways, without collecting new labels.</span><span lang="zh-CN" class="zh">当物体的运动偏离预期时，我利用预测误差让基于 JEPA 的模型在测试阶段持续适应环境，无需额外标注。</span></p>
+          </article>
+          <article id="flare-wam">
+            <h3>FLARE-WAM</h3>
+            <p><span lang="en" class="en">I study how a world action model can use failed actions to revise its assumptions about the environment and decide what to try next.</span><span lang="zh-CN" class="zh">我研究世界动作模型如何在动作失败后修正对环境的判断，并决定下一步尝试什么。</span></p>
+          </article>
+        </div>
+      </section>
+      <section id="education">
+        <div class="section-head"><h2><img class="section-icon" src="art/cap.svg" alt="" aria-hidden="true"><span lang="en" class="en">Education</span><span lang="zh-CN" class="zh">教育背景</span></h2></div>
+        <ul class="timeline">
+          <li>
+            <div class="date"><span lang="en" class="en">Expected Jun 2027</span><span lang="zh-CN" class="zh">预计 2027.06 毕业</span></div>
+            <div>
+              <h3><span lang="en" class="en">Shanghai Jiao Tong University</span><span lang="zh-CN" class="zh">上海交通大学</span></h3>
+              <p><span lang="en" class="en">Bachelor of Architecture · Minor in Computer Science and Technology</span><span lang="zh-CN" class="zh">建筑学学士 · 辅修计算机科学与技术</span></p>
+              <p class="academic-record">
+                <span><span lang="en" class="en">GPA</span><span lang="zh-CN" class="zh">平均成绩</span> <strong>90.97/100</strong></span>
+                <span><span lang="en" class="en">Class rank</span><span lang="zh-CN" class="zh">专业排名</span> <strong>1/25</strong></span>
+              </p>
             </div>
-            <div class="focus-grid">
-              <article class="focus-item">
-                <span class="focus-index">01</span>
-                <h3>Adaptive World Action Models</h3>
-                <p>
-                  Failure-driven latent transition modeling for action-conditioned world models,
-                  enabling belief revision, inverse-action verification, and candidate reranking
-                  under hidden dynamics shifts.
-                </p>
-              </article>
-              <article class="focus-item">
-                <span class="focus-index">02</span>
-                <h3>Compositional 3D Scene Reconstruction</h3>
-                <p>
-                  Object-centric video-to-3D scene understanding, multi-view spatial fusion, scene graphs,
-                  and in-place completion for compositional spatial representations.
-                </p>
-              </article>
-              <article class="focus-item">
-                <span class="focus-index">03</span>
-                <h3>World Models for Decision-Making</h3>
-                <p>
-                  Reframing world models as decision-making infrastructures rather than only predictive
-                  simulators, integrating representation, dynamics modeling, action modeling, simulation,
-                  planning, verification, and evaluation across physical, digital, and scientific domains.
-                </p>
-              </article>
+          </li>
+          <li>
+            <div class="date"><span lang="en" class="en">Jun 2025 – Present</span><span lang="zh-CN" class="zh">2025.06 至今</span></div>
+            <div>
+              <h3><span lang="en" class="en">MITx MicroMasters Program</span><span lang="zh-CN" class="zh">MITx MicroMasters 项目</span></h3>
+              <p><span lang="en" class="en">Graduate-level coursework in Statistics and Data Science</span><span lang="zh-CN" class="zh">统计与数据科学方向研究生课程</span></p>
             </div>
-          </div>
-        </section>
-
-        <section id="work">
-          <div class="wrap">
-            <div class="section-head">
-              <div class="section-kicker">Research Projects</div>
-              <div>
-                <h2>Work</h2>
-                <p class="section-subtitle">Recent and Ongoing Research Projects</p>
-                <p class="section-intro">
-                  A compact overview of my recent and ongoing research projects, spanning world models,
-                  self-improving action models, compositional 3D scene reconstruction, autonomous
-                  driving, and domain-specific LLM evaluation.
-                </p>
-              </div>
+          </li>
+        </ul>
+      </section>
+      <section id="honors">
+        <div class="section-head"><h2><img class="section-icon" src="art/cup.svg" alt="" aria-hidden="true"><span lang="en" class="en">Honors &amp; Awards</span><span lang="zh-CN" class="zh">荣誉与奖项</span></h2></div>
+        <ul class="awards">
+          <li>
+            <span class="date">2025</span>
+            <div><h3><span lang="en" class="en">China National Scholarship</span><span lang="zh-CN" class="zh">国家奖学金</span></h3>
+              <p><span lang="en" class="en">Granted by the Chinese government to only 2% of students for outstanding achievements.</span><span lang="zh-CN" class="zh">由国家授予表现突出的学生，获奖比例仅为 2%。这是我连续第二年获得该奖学金。</span></p>
             </div>
-            <div class="work-grid">
-              <article class="project-card with-media">
-                <div class="project-body">
-                  <span class="project-status">Recent / arXiv 2026</span>
-                  <h3>BadDreamer: Transferable Backdoor Attacks against Video World Models for Autonomous Driving</h3>
-                  <figure class="project-thumb">
-                    <img src="assets/projects/baddreamer-card.webp" alt="BadDreamer pipeline overview figure.">
-                  </figure>
-                  <p>
-                    BadDreamer studies the security vulnerabilities of autonomous-driving video world
-                    models. It introduces transferable spatio-temporal backdoor attacks that poison
-                    future prediction dynamics, corrupt future-aware representations, and induce unsafe
-                    downstream planning behavior. The project highlights how world models used for
-                    safety-critical decision-making can be compromised through subtle visual triggers
-                    and target disappearance supervision.
-                  </p>
-                  <div class="project-actions">
-                    <a class="project-link" href="https://arxiv.org/abs/2606.21172" target="_blank" rel="noopener">Paper</a>
-                    <a class="project-link" href="https://zheshuai0052.github.io/BadDreamer/" target="_blank" rel="noopener">Project</a>
-                    <a class="project-link" href="https://github.com/ZheShuai0052/BadDreamer" target="_blank" rel="noopener">Code</a>
-                  </div>
-                  <div class="project-tags">
-                    <span>Video World Models</span>
-                    <span>Autonomous Driving</span>
-                    <span>Backdoor Attack</span>
-                    <span>Trustworthy AI</span>
-                    <span>Decision Safety</span>
-                  </div>
-                </div>
-              </article>
-              <article class="project-card with-media">
-                <div class="project-body">
-                  <span class="project-status">Recent / Benchmark 2026</span>
-                  <h3>CESBench: A Multi-Task Knowledge Benchmark for Construction Engineering Supervision</h3>
-                  <figure class="project-thumb">
-                    <img src="assets/projects/cesbench-card.webp" alt="CESBench benchmark construction pipeline figure.">
-                  </figure>
-                  <p>
-                    CESBench is a domain-specific benchmark for evaluating large language models in
-                    construction engineering supervision. It focuses on evidence-grounded compliance,
-                    safety reasoning, regulation-intensive decision-making, and field-oriented knowledge
-                    tasks. The benchmark reflects my broader interest in trustworthy and domain-aware
-                    AI systems, especially in high-stakes professional scenarios where model outputs
-                    must be grounded in standards, evidence, and expert practice.
-                  </p>
-                  <div class="project-actions">
-                    <a class="project-link" href="https://zheshuai0052.github.io/CESBench/" target="_blank" rel="noopener">Project</a>
-                    <a class="project-link" href="https://github.com/ZheShuai0052/CESBench" target="_blank" rel="noopener">Code</a>
-                  </div>
-                  <div class="project-tags">
-                    <span>LLM Evaluation</span>
-                    <span>Benchmark</span>
-                    <span>Construction Engineering</span>
-                    <span>Regulation Reasoning</span>
-                    <span>Trustworthy AI</span>
-                  </div>
-                </div>
-              </article>
-              <article class="project-card with-media">
-                <div class="project-body">
-                  <span class="project-status">OnGoing</span>
-                  <h3>World Models for Decision-Making: A Cross-Domain Survey</h3>
-                  <figure class="project-thumb">
-                    <img src="assets/world-model-survey-framework.webp" alt="Survey framework for decision-oriented world models.">
-                  </figure>
-                  <p>
-                    A cross-domain survey reframing world models as decision-making infrastructures,
-                    covering representation, dynamics, action modeling, simulation, planning,
-                    verification, and evaluation across physical, digital, and scientific domains.
-                  </p>
-                  <div class="project-tags">
-                    <span>World Models</span>
-                    <span>Decision-Making</span>
-                    <span>Survey</span>
-                    <span>Taxonomy</span>
-                    <span>Planning</span>
-                  </div>
-                </div>
-              </article>
-              <article class="project-card">
-                <div class="project-body">
-                  <span class="project-status">OnGoing</span>
-                  <h3>FLARE-WAM: Failure-Driven Latent Action Refinement for Self-Improving World Action Models</h3>
-                  <p>
-                    A failure-driven framework for self-improving World Action Models, using latent
-                    transition residuals to revise hidden-rule beliefs, verify inverse actions, and
-                    rerank candidate actions under dynamics shifts.
-                  </p>
-                  <div class="project-tags">
-                    <span>World Action Models</span>
-                    <span>Self-Improvement</span>
-                    <span>Failure Reflection</span>
-                    <span>Hidden Dynamics</span>
-                    <span>Embodied Decision-Making</span>
-                  </div>
-                </div>
-              </article>
-              <article class="project-card">
-                <div class="project-body">
-                  <span class="project-status">OnGoing</span>
-                  <h3>Video-Guided Compositional 3D Scene Reconstruction and In-Place Completion</h3>
-                  <p>
-                    An object-centric video-to-3D pipeline that fuses multi-view masks, tracks, depth,
-                    and point maps into compositional scene representations, then explores
-                    spatial-anchor-based in-place completion.
-                  </p>
-                  <div class="project-tags">
-                    <span>3D Reconstruction</span>
-                    <span>Video Understanding</span>
-                    <span>Object-Centric Representation</span>
-                    <span>In-Place Completion</span>
-                    <span>Spatial Intelligence</span>
-                  </div>
-                </div>
-              </article>
+          </li>
+          <li>
+            <span class="date">2024</span>
+            <div><h3><span lang="en" class="en">China National Scholarship</span><span lang="zh-CN" class="zh">国家奖学金</span></h3>
+              <p><span lang="en" class="en">Granted by the Chinese government to only 2% of students for outstanding achievements.</span><span lang="zh-CN" class="zh">由国家授予表现突出的学生，获奖比例仅为 2%。</span></p>
             </div>
-          </div>
-        </section>
-
-        <section id="experience">
-          <div class="wrap">
-            <div class="section-head">
-              <div class="section-kicker">Experience</div>
-              <div>
-                <h2>Experience</h2>
-                <p class="section-intro">
-                  Selected research and professional work across embodied AI, spatial intelligence,
-                  autonomous driving, domain-specific LLM evaluation, and AI product systems.
-                </p>
-              </div>
+          </li>
+          <li>
+            <span class="date">2024</span>
+            <div><h3><span lang="en" class="en">Outstanding Student Role Model, Shanghai Jiao Tong University</span><span lang="zh-CN" class="zh">上海交通大学三好学生标兵</span></h3>
+              <p><span lang="en" class="en">Awarded to only 10 out of 50,494 students at SJTU (0.02%) for outstanding achievements.</span><span lang="zh-CN" class="zh">全校 50,494 名全日制学生中仅 10 人获此荣誉，约占 0.02%。</span></p>
             </div>
-            <div class="experience-block">
-              <h3 class="subsection-title">Research Experience</h3>
-              <div class="list">
-                <article class="item">
-                  <div class="meta">Apr. 2026 - Present</div>
-                  <div>
-                    <h3>FLARE-WAM: Failure-Driven World Action Models under Hidden Dynamics Shifts</h3>
-                    <p>Research Assistant, Prof. YingTian Zou, SJTU SAI.</p>
-                    <ul>
-                      <li>Formulated failure modes in action-conditioned world models caused by hidden dynamics shifts.</li>
-                      <li>Engineered a closed-loop framework integrating latent residuals, inverse action verification, and dynamic candidate reranking.</li>
-                      <li>Built and evaluated VRST-PuzzleGrid with OOD-rule and OOD-composition splits under a strict no-oracle-target protocol.</li>
-                    </ul>
-                  </div>
-                </article>
-                <article class="item">
-                  <div class="meta">Apr. 2026 - Present</div>
-                  <div>
-                    <h3>Vid2Layout: Compositional 3D Scene Reconstruction</h3>
-                    <p>Research Assistant, Prof. BingBing Ni, SJTU Intelligent Media Lab.</p>
-                    <ul>
-                      <li>Designed a multi-stage video-to-3D reconstruction pipeline with keyframe sampling, open-vocabulary object discovery, mask-track association, depth fusion, and 2D-to-3D grounding.</li>
-                      <li>Built object-level multi-view partial geometry representations and video-conditioned spatial anchors.</li>
-                      <li>Explored in-place completion and memory-based training, improving multi-view geometry recovery over single-view input in preliminary ablations.</li>
-                    </ul>
-                  </div>
-                </article>
-                <article class="item">
-                  <div class="meta">Nov. 2025 - May 2026</div>
-                  <div>
-                    <h3>BadDreamer: Backdoor Attacks on Autonomous Driving Video World Models</h3>
-                    <p>Research Assistant, Prof. Guanjie Zheng, SJTU CILAB.</p>
-                    <ul>
-                      <li>Studied spatio-temporal trigger injection and semantic erasure attacks for future prediction.</li>
-                      <li>Designed a stealthy trigger-target backdoor pair using image inpainting for target disappearance supervision.</li>
-                      <li>Built an end-to-end evaluation pipeline, achieving 92.5% WM-ASR and 90.3% Action-ASR with 5% poisoned data.</li>
-                    </ul>
-                  </div>
-                </article>
-                <article class="item">
-                  <div class="meta">Oct. 2025 - Feb. 2026</div>
-                  <div>
-                    <h3>CESBench: Construction Engineering Supervision Benchmark</h3>
-                    <p>Research Assistant, Prof. Guanjie Zheng, SJTU CILAB.</p>
-                    <ul>
-                      <li>Designed a data pipeline integrating RAG and expert-in-the-loop annotation from national standards and field logs.</li>
-                      <li>Evaluated 18 frontier LLMs in high-stakes construction supervision scenarios in collaboration with Shanghai Jianke.</li>
-                      <li>Developed evidence-grounded metrics including Strict Compliance Score and Pass@k.</li>
-                    </ul>
-                  </div>
-                </article>
-              </div>
+          </li>
+          <li>
+            <span class="date">2023</span>
+            <div><h3><span lang="en" class="en">Xiaomi Scholarship</span><span lang="zh-CN" class="zh">小米奖学金</span></h3>
+              <p><span lang="en" class="en">Granted by the Xiaomi Foundation to only 50 students annually at SJTU (0.15% of undergraduate and master’s students).</span><span lang="zh-CN" class="zh">由小米公益基金会设立，上海交大每年仅 50 人获奖，约占全校本科生和硕士生的 0.15%。</span></p>
             </div>
-            <div class="experience-block">
-              <h3 class="subsection-title">Professional Experience</h3>
-              <div class="list">
-                <article class="item">
-                  <div class="meta">Shanghai, Sep. 2025 – Dec. 2025</div>
-                  <div>
-                    <h3>Apple Inc. — Product Manager Intern</h3>
-                    <p>
-                      Worked on product research and system design tasks related to AI Glasses,
-                      AppleCare+ service products, spatial computing, and internal SN management
-                      systems. Conducted competitor research, product requirement analysis, process
-                      optimization, and cross-functional documentation to support future product
-                      opportunity exploration.
-                    </p>
-                  </div>
-                </article>
-                <article class="item">
-                  <div class="meta">Shanghai, Aug. 2024 – Sep. 2025</div>
-                  <div>
-                    <h3>Shanghai Jiangran Technology Co., Ltd. / Emagen.ai — Co-Founder</h3>
-                    <p>
-                      Co-founded an AI Agent startup focused on human-AI collaborative intelligent
-                      systems. Led top-level product architecture and core interaction design, defined
-                      agent interaction paradigms for cross-industry users, and drove prototype
-                      development and version iteration from 0 to 1. Conducted in-depth research into
-                      marketing and operations scenarios, extracted high-frequency business pain
-                      points, and translated them into enterprise-oriented AI Agent solutions. Led a
-                      strategic partnership with a leading pharmaceutical company, customized and
-                      deployed an intelligent marketing agent system, achieved CNY 100,000 paid conversion in the first phase, and helped the team receive USD 300,000 in angel investment from MiraclePlus.
-                    </p>
-                  </div>
-                </article>
-              </div>
+          </li>
+          <li>
+            <span class="date">2024</span>
+            <div><h3><span lang="en" class="en">Gold Award, China International College Students’ Innovation Competition, Shanghai Division</span><span lang="zh-CN" class="zh">中国国际大学生创新大赛上海赛区金奖</span></h3>
+              <p><span lang="en" class="en">Awarded for CyberLife, an innovative AI agent project focused on personalized human–AI interaction.</span><span lang="zh-CN" class="zh">团队项目 CyberLife 围绕个性化人机交互设计智能体，获上海赛区金奖。</span></p>
             </div>
-          </div>
-        </section>
-
-        <section id="education">
-          <div class="wrap">
-            <div class="section-head">
-              <div class="section-kicker">Education</div>
-              <div>
-                <h2>Education and Skills</h2>
-              </div>
+          </li>
+          <li>
+            <span class="date">2022</span>
+            <div><h3><span lang="en" class="en">First Prize, National Undergraduate Mathematics Competition</span><span lang="zh-CN" class="zh">全国大学生数学竞赛一等奖</span></h3>
+              <p><span lang="en" class="en">I earned first prize in the non-mathematics track of the competition organized by the Chinese Mathematical Society.</span><span lang="zh-CN" class="zh">在中国数学会主办的全国大学生数学竞赛中，获非数学类一等奖。</span></p>
             </div>
-            <div class="split">
-              <div>
-                <ul class="compact-list">
-                  <li>
-                    <strong>Shanghai Jiao Tong University</strong>
-                    <span>Bachelor of Architecture, Minor in Computer Science and Technology.</span>
-                    <span>Expected graduation: June 2027.</span>
-                    <span>GPA: 90.83/100; Ranking: 1/25.</span>
-                  </li>
-                  <li>
-                    <strong>MITx MicroMasters Program in Statistics and Data Science</strong>
-                    <span>Graduate-level online program, June 2025 – Present.</span>
-                    <span>Coursework includes probability, machine learning, statistics, and statistical modeling.</span>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <ul class="compact-list">
-                  <li>
-                    <strong>Programming</strong>
-                    <span>Python, C++.</span>
-                  </li>
-                  <li>
-                    <strong>Technical Stack</strong>
-                    <span>PyTorch, TensorFlow, HTML, CSS.</span>
-                  </li>
-                  <li>
-                    <strong>Relevant Coursework</strong>
-                    <span>Data Structures, Operating Systems, Software Engineering, Big Data Algorithms and Analytics, Computer Networks, Machine Learning.</span>
-                  </li>
-                </ul>
-              </div>
+          </li>
+          <li>
+            <span class="date">2023 – 2025</span>
+            <div><h3><span lang="en" class="en">SJTU Merit Student Award</span><span lang="zh-CN" class="zh">上海交通大学三好学生</span></h3>
+              <p><span lang="en" class="en">Recognized for academic performance, conduct, and service to the university community for three consecutive years.</span><span lang="zh-CN" class="zh">因学业表现、品德修养与校园服务等方面的综合表现，连续三年获评校三好学生。</span></p>
             </div>
-          </div>
-        </section>
-
-        <section id="honors">
-          <div class="wrap">
-            <div class="section-head">
-              <div class="section-kicker">Honors</div>
-              <div>
-                <h2>Honors & Awards</h2>
-                <p class="section-subtitle">Selected honors, scholarships, and awards</p>
-                <p class="section-intro">
-                  Selected recognitions for academic excellence, interdisciplinary achievement, and
-                  competition performance.
-                </p>
-              </div>
+          </li>
+          <li>
+            <span class="date">2024</span>
+            <div><h3><span lang="en" class="en">Second Prize, National Undergraduate Steel Structure Competition</span><span lang="zh-CN" class="zh">全国大学生钢结构竞赛二等奖</span></h3>
+              <p><span lang="en" class="en">Our design for a steel-framed home was one of <a href="https://jgxy.tyut.edu.cn/info/1019/11970.htm">25 university entries in the national final</a>.</span><span lang="zh-CN" class="zh">我们围绕“新民居”设计钢结构住宅，入围<a href="https://jgxy.tyut.edu.cn/info/1019/11970.htm">全国决赛的 25 支高校队伍</a>，获得二等奖。</span></p>
             </div>
-            <div class="split">
-              <div class="honors-block">
-                <h3 class="subsection-title">Honors & Scholarships</h3>
-                <ul class="compact-list">
-                  <li>
-                    <strong>Model Merit Student Award, Shanghai Jiao Tong University</strong>
-                    <span>2024, One of SJTU’s highest student honors.</span>
-                  </li>
-                  <li>
-                    <strong>National Scholarship</strong>
-                    <span>2024 and 2025.</span>
-                  </li>
-                  <li>
-                    <strong>Xiaomi Scholarship</strong>
-                    <span>2023.</span>
-                  </li>
-                  <li>
-                    <strong>SJTU Academic Scholarship, Class A</strong>
-                  </li>
-                  <li>
-                    <strong>SJTU Merit Student Award</strong>
-                    <span>2023, 2024, and 2025.</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="honors-block">
-                <h3 class="subsection-title">Awards</h3>
-                <ul class="compact-list">
-                  <li>
-                    <strong>Gold Award, China International College Students’ Innovation Competition, Shanghai Division</strong>
-                  </li>
-                  <li>
-                    <strong>First Prize, National College Student Mathematics Competition, Non-Mathematics Track</strong>
-                  </li>
-                  <li>
-                    <strong>First Prize, National College Student Physics Competition</strong>
-                  </li>
-                  <li>
-                    <strong>Second Prize, National Undergraduate Steel Structure Competition</strong>
-                  </li>
-                  <li>
-                    <strong>Third Place, East China Debate Championship</strong>
-                  </li>
-                </ul>
-              </div>
+          </li>
+          <li>
+            <span class="date">2024</span>
+            <div><h3><span lang="en" class="en">Third Place, East China Debate Invitational</span><span lang="zh-CN" class="zh">华东辩论邀请赛季军</span></h3>
+              <p><span lang="en" class="en">Our team placed third in the university division of the <a href="https://www.bianlun.net/?id=46">Yunyou Debate Invitational</a> in Zhejiang.</span><span lang="zh-CN" class="zh">在浙江举行的<a href="https://www.bianlun.net/?id=46">“云游·华东辩论邀请赛”</a>中，团队获得大学组全国季军。</span></p>
             </div>
-          </div>
-        </section>
-
-        <section id="contact">
-          <div class="wrap">
-            <div class="contact-panel">
-              <div>
-                <div class="section-kicker">Contact</div>
-                <h2>Get in touch</h2>
-                <p>
-                  I am interested in conversations around world models, spatial intelligence,
-                  trustworthy AI systems, and research opportunities at the intersection of
-                  perception, planning, and adaptation.
-                </p>
-              </div>
-              <div class="contact-links">
-                <a class="button" href="mailto:shuaizhe@sjtu.edu.cn">shuaizhe@sjtu.edu.cn</a>
-                <a class="button secondary" href="assets/Zhe_SHUAI_CV.pdf">Download CV</a>
-              </div>
+          </li>
+          <li>
+            <span class="date"></span>
+            <div><h3><span lang="en" class="en">SJTU Academic Scholarship, Class A</span><span lang="zh-CN" class="zh">上海交通大学学业优秀奖学金 A 等</span></h3>
+              <p><span lang="en" class="en">Class A is the <a href="https://sese.sjtu.edu.cn/post/detail/3547">highest of three levels</a> in SJTU’s undergraduate academic scholarship program.</span><span lang="zh-CN" class="zh">学校本科生优秀奖学金设 A、B、C 三个等级，<a href="https://sese.sjtu.edu.cn/post/detail/3547">A 等为最高等级</a>。</span></p>
             </div>
-          </div>
-        </section>
-
-        <section>
-          <div class="wrap footer">
-            <span>Copyright 2026 Zhe SHUAI. Built as a static academic homepage.</span>
-          </div>
-        </section>
-      </main>
-    </div>
-    <script>
-      (() => {
-        const canvas = document.getElementById("cursor-trail");
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const coarsePointer = window.matchMedia("(pointer: coarse)");
-        const noHover = window.matchMedia("(hover: none)");
-
-        if (!canvas || reducedMotion.matches || coarsePointer.matches || noHover.matches) {
-          if (canvas) canvas.hidden = true;
-          return;
-        }
-
-        const context = canvas.getContext("2d", { alpha: true });
-        if (!context) return;
-
-        const trail = [];
-        const maxPoints = 36;
-        const maxAge = 380;
-        const trailColor = "#e63946";
-        const headRadius = 5.5;
-        let width = 0;
-        let height = 0;
-        let rafId = null;
-
-        function resizeCanvas() {
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          width = window.innerWidth;
-          height = window.innerHeight;
-          canvas.width = Math.round(width * dpr);
-          canvas.height = Math.round(height * dpr);
-          canvas.style.width = `${width}px`;
-          canvas.style.height = `${height}px`;
-          context.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-
-        function addPoint(event) {
-          if (event.pointerType && event.pointerType !== "mouse") return;
-
-          const now = performance.now();
-          trail.push({
-            x: event.clientX,
-            y: event.clientY,
-            time: now,
-          });
-
-          if (trail.length > maxPoints) {
-            trail.splice(0, trail.length - maxPoints);
-          }
-
-          if (!rafId) {
-            rafId = requestAnimationFrame(drawTrail);
-          }
-        }
-
-        function drawTrail(now) {
-          context.clearRect(0, 0, width, height);
-
-          while (trail.length && now - trail[0].time > maxAge) {
-            trail.shift();
-          }
-
-          if (trail.length) {
-            const latest = trail[trail.length - 1];
-            const headAge = Math.min(1, (now - latest.time) / maxAge);
-            const trailOpacity = Math.max(0, (1 - headAge) * 0.56);
-            const headOpacity = Math.max(0, (1 - headAge) * 0.82);
-
-            context.lineCap = "round";
-            context.lineJoin = "round";
-
-            if (trail.length > 1) {
-              context.globalAlpha = trailOpacity;
-              context.strokeStyle = trailColor;
-              context.lineWidth = 4.2;
-              context.beginPath();
-              context.moveTo(trail[0].x, trail[0].y);
-
-              for (let index = 1; index < trail.length - 1; index += 1) {
-                const current = trail[index];
-                const next = trail[index + 1];
-                const midpointX = (current.x + next.x) / 2;
-                const midpointY = (current.y + next.y) / 2;
-                context.quadraticCurveTo(current.x, current.y, midpointX, midpointY);
-              }
-
-              context.lineTo(latest.x, latest.y);
-              context.stroke();
-            }
-
-            context.globalAlpha = headOpacity;
-            context.fillStyle = trailColor;
-            context.beginPath();
-            context.arc(latest.x, latest.y, headRadius, 0, Math.PI * 2);
-            context.fill();
-          }
-
-          context.globalAlpha = 1;
-
-          if (trail.length) {
-            rafId = requestAnimationFrame(drawTrail);
-          } else {
-            rafId = null;
-          }
-        }
-
-        resizeCanvas();
-        window.addEventListener("resize", resizeCanvas, { passive: true });
-        window.addEventListener("pointermove", addPoint, { passive: true });
-        window.addEventListener("pointerleave", () => {
-          trail.length = 0;
-        });
-      })();
-    </script>
-  </body>
+          </li>
+          <li>
+            <span class="date"></span>
+            <div><h3><span lang="en" class="en">First Prize, National College Student Physics Competition</span><span lang="zh-CN" class="zh">全国大学生物理竞赛一等奖</span></h3>
+              <p><span lang="en" class="en">I received first prize for applying physics principles to solve problems in the national undergraduate competition.</span><span lang="zh-CN" class="zh">在面向全国大学生的物理竞赛中，凭借对物理原理的理解与解题能力获得一等奖。</span></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section id="experience">
+        <div class="section-head">
+          <h2><img class="section-icon" src="art/bag.svg" alt="" aria-hidden="true"><span lang="en" class="en">Experience</span><span lang="zh-CN" class="zh">研究与工作经历</span></h2>
+          <a class="cv-link" href="cv.html#page-2"><span lang="en" class="en">Full CV</span><span lang="zh-CN" class="zh">完整经历</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <ol class="timeline">
+          <li>
+            <div class="date"><span lang="en" class="en">Nov 2026 – Present</span><span lang="zh-CN" class="zh">2026.11 至今</span></div>
+            <div>
+              <h3><span lang="en" class="en">University of Hong Kong</span><span lang="zh-CN" class="zh">香港大学</span></h3>
+              <p><span lang="en" class="en">Research Assistant · Prof. Yanchao Yang</span><span lang="zh-CN" class="zh">研究助理 · 导师 Yanchao Yang 教授</span></p>
+              <p class="detail"><span lang="en" class="en">Autonomous aerial photography, SVG-based robot control, and continual adaptation.</span><span lang="zh-CN" class="zh">自主航拍、基于 SVG 的机器人控制与持续适应。</span></p>
+            </div>
+          </li>
+          <li>
+            <div class="date"><span lang="en" class="en">Aug – Oct 30, 2026</span><span lang="zh-CN" class="zh">2026.08 – 10.30</span></div>
+            <div>
+              <h3><span lang="en" class="en">AgiBot</span><span lang="zh-CN" class="zh">智元机器人</span></h3>
+              <p><span lang="en" class="en">Reinforcement Learning Algorithm Intern</span><span lang="zh-CN" class="zh">强化学习算法实习生</span></p>
+              <p class="detail"><span lang="en" class="en">Trained locomotion policies with reinforcement learning and adapted OpenPI models for robot control.</span><span lang="zh-CN" class="zh">使用强化学习训练机器人运动控制策略，并适配 OpenPI 模型。</span></p>
+            </div>
+          </li>
+          <li>
+            <div class="date"><span lang="en" class="en">Apr – Jul 2026</span><span lang="zh-CN" class="zh">2026.04 – 07</span></div>
+            <div>
+              <h3><span lang="en" class="en">SJTU Intelligent Media Lab</span><span lang="zh-CN" class="zh">上海交通大学智能媒体实验室</span></h3>
+              <p><span lang="en" class="en">Research Assistant · Prof. Bingbing Ni</span><span lang="zh-CN" class="zh">研究助理 · 导师 Bingbing Ni 教授</span></p>
+              <p class="detail"><span lang="en" class="en">Reconstructed 3D objects and scene graphs from indoor video.</span><span lang="zh-CN" class="zh">从室内视频中重建物体的三维形状与场景图。</span></p>
+            </div>
+          </li>
+          <li>
+            <div class="date"><span lang="en" class="en">Oct 2025 – Present</span><span lang="zh-CN" class="zh">2025.10 至今</span></div>
+            <div>
+              <h3><span lang="en" class="en">SJTU CILAB</span><span lang="zh-CN" class="zh">上海交通大学 CILAB</span></h3>
+              <p><span lang="en" class="en">Research Assistant &amp; Survey Lead · Prof. Guanjie Zheng</span><span lang="zh-CN" class="zh">研究助理、综述负责人 · 导师 Guanjie Zheng 教授</span></p>
+              <p class="detail"><span lang="en" class="en">Worked on CESBench and BadDreamer. Now leading a survey on world models for decision-making.</span><span lang="zh-CN" class="zh">参与 CESBench 和 BadDreamer 项目，目前牵头撰写面向决策的世界模型综述。</span></p>
+            </div>
+          </li>
+          <li>
+            <div class="date"><span lang="en" class="en">Sep – Dec 2025</span><span lang="zh-CN" class="zh">2025.09 – 12</span></div>
+            <div>
+              <h3><span lang="en" class="en">Apple</span><span lang="zh-CN" class="zh">Apple</span></h3>
+              <p><span lang="en" class="en">Product Manager Intern</span><span lang="zh-CN" class="zh">产品经理实习生</span></p>
+              <p class="detail"><span lang="en" class="en">Studied smart glasses and compared device support plans.</span><span lang="zh-CN" class="zh">调研智能眼镜技术并参与设备售后服务方案的竞品分析。</span></p>
+            </div>
+          </li>
+          <li>
+            <div class="date"><span lang="en" class="en">Aug 2024 – Aug 2025</span><span lang="zh-CN" class="zh">2024.08 – 2025.08</span></div>
+            <div>
+              <h3><span lang="en" class="en">Shanghai Jiangran Technology · Emagen.ai</span><span lang="zh-CN" class="zh">上海将然科技 · Emagen.ai</span></h3>
+              <p><span lang="en" class="en">Co-founder</span><span lang="zh-CN" class="zh">联合创始人</span></p>
+              <p class="detail"><span lang="en" class="en">Deployed an AI marketing agent for a pharmaceutical company and raised $300,000 in angel funding from MiraclePlus.</span><span lang="zh-CN" class="zh">为医药企业开发并交付营销智能体，获得奇绩创坛 30 万美元天使投资。</span></p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section id="blog">
+        <div class="section-head">
+          <h2><img class="section-icon" src="art/blog.svg" alt="" aria-hidden="true"><span lang="en" class="en">Blog</span><span lang="zh-CN" class="zh">博客</span></h2>
+          <a href="blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/><circle cx="5" cy="19" r="1"/></svg>RSS</a>
+        </div>
+        <ol class="posts">
+          <!-- blog:start -->
+          <li><time datetime="2026-12-24"><span class="en" lang="en">Dec 24, 2026</span><span class="zh" lang="zh-CN">2026 年 12 月 24 日</span></time>
+            <div><h3><a class="post-link" href="blog/micro-drones.html"><span class="en" lang="en">Who takes the group photo?</span><span class="zh" lang="zh-CN">合照里总少了拍照的人</span></a></h3>
+              <p><span class="en" lang="en">The person who takes the photos is often missing from them. That’s one reason I think tiny drones will find a place in everyday life.</span><span class="zh" lang="zh-CN">我相信微型无人机会走进普通人的日常生活。一个很小的理由是，我希望那个总在帮大家拍照的人，也能出现在照片里。</span></p>
+            </div>
+          </li>
+          <!-- blog:end -->
+        </ol>
+      </section>
+      <footer><div class="station"><img class="sprite" src="art/flag.svg" alt="" aria-hidden="true"><div class="email" id="contact">
+          <button id="copy-email" title="Copy email address" aria-label="Copy email address shuaizhe@sjtu.edu.cn">
+            <span class="email-address">shuaizhe@sjtu.edu.cn</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+          </button>
+          <span id="email-status" role="status"></span>
+        </div><p><span lang="en" class="en">Updated December 2026</span><span lang="zh-CN" class="zh">更新于 2026 年 12 月</span></p></div>
+        <div class="signoff">
+          <p><span lang="en" class="en">I welcome conversations about embodied AI.</span><span lang="zh-CN" class="zh">欢迎交流具身智能相关的想法。</span></p>
+          <a href="#top"><span lang="en" class="en">Back to top ↑</span><span lang="zh-CN" class="zh">回到顶部 ↑</span></a>
+        </div>
+        <div class="credits"><span>© 2026 Zhe SHUAI</span><span><span lang="en" class="en">AI illustrations for Long-Context Data and LaserMorph</span><span lang="zh-CN" class="zh">长上下文训练数据及 LaserMorph 的概念图由 AI 生成</span></span></div>
+      </footer>
+    </main>
+  </div>
+  <dialog id="figure-dialog" aria-label="Research figure">
+    <button aria-label="Close" id="close">×</button>
+    <img alt="">
+    <div><p></p><a target="_blank" rel="noopener"><span lang="en" class="en">Original size</span><span lang="zh-CN" class="zh">查看原图</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </dialog>
+</body>
 </html>
