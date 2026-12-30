@@ -78,18 +78,28 @@
   let photo = 0, opened = false;
   const two = n => String(n).padStart(2,'0');
   const count = (i,n) => two(i+1)+' / '+two(n);
-  function choice(parent, label, handler, src) {
+  function setPhoto(image, pic) {
+    if (image.dataset.photo === pic.src) return;
+    image.dataset.photo = pic.src;
+    if (pic.preview) pic.preview(image);
+    else image.src = pic.src;
+  }
+  function choice(parent, label, handler, pic) {
     const button = document.createElement('button');
     button.type='button';
-    button.setAttribute('aria-label',label);
-    if(src){
+    if(pic){
       const image = new Image();
       image.loading = 'lazy';
       image.alt = '';
-      image.src = src;
+      if(pic.motion || pic.animated){
+        button.classList.add('motion-thumb');
+        label += pic.motion ? tr(' · Live photo',' · 实况照片') : tr(' · Animation',' · 动图');
+      }
+      setPhoto(image,pic);
       button.append(image);
       button.title = label;
     } else button.textContent = label;
+    button.setAttribute('aria-label',label);
     button.onclick = handler;
     parent.append(button);
   }
@@ -106,19 +116,20 @@
     const selected = photos[photo], caption = words(selected.caption);
     const label = heading(entry), progress = count(photo,photos.length);
     cover.alt = caption || label;
-    if(cover.getAttribute('src')!==selected.src)cover.src = selected.src;
+    setPhoto(cover,selected);
     const note = entry.place ? tr('AI postcard','AI 像素插画') : progress;
     select('#image-note').textContent=note+'  ·  '+(caption || label);
     frame.setAttribute('aria-label',tr('Enlarge ','查看大图 · ')+cover.alt);
     press(roll,photo);
     if(modal.open){
-      large.src = selected.src;
+      setPhoto(large,selected);
       large.alt = cover.alt;
       select('.lightbox-head span').textContent=entry.date+'  /  '+label;
       select('.lightbox-bottom p').textContent=(photos.length>1 ? progress+'  ·  ' : '')+(caption||label);
       modal.setAttribute('aria-label',label);
       back.hidden=forward.hidden=photos.length<2;
     }
+    life.dispatchEvent(new CustomEvent('life:photo',{detail:selected}));
   }
   function showStory(index,reset=true) {
     position=(index+stories.length)%stories.length;
@@ -132,7 +143,7 @@
     roll.replaceChildren();
     roll.hidden=entry.photos.length<=1;
     if(!roll.hidden)entry.photos.forEach((pic,i)=>choice(roll,
-      tr('Photo ','照片 ')+(i+1)+' '+words(pic.caption),()=>showPhoto(i),pic.src));
+      tr('Photo ','照片 ')+(i+1)+' '+words(pic.caption),()=>showPhoto(i),pic));
     showPhoto(reset ? 0 : photo);
     life.dispatchEvent(new CustomEvent('life:show',{detail:entry}));
     if(reset && !matchMedia('(prefers-reduced-motion:reduce)').matches){
@@ -149,7 +160,7 @@
     line.replaceChildren();
     picker.replaceChildren();
     for(const year of years)choice(line,year,()=>showStory(stories.findIndex(entry=>yearOf(entry)===year)));
-    stories.forEach((entry,i)=>choice(picker,entry.date+' · '+heading(entry),()=>showStory(i),entry.photos[0].src));
+    stories.forEach((entry,i)=>choice(picker,entry.date+' · '+heading(entry),()=>showStory(i),entry.photos[0]));
     showStory(position,false);
   }
   function start() {
@@ -225,6 +236,209 @@
   retry.hidden=true;
   life.querySelector('.section-head').after(retry);
 
+  const mediaURL=file=>host+'/api/life?action=photo&file='+file;
+  // A GIF arrives as one animated WebP. Freeze its first frame for the contact
+  // sheet and both posters, so even looping images move only on request.
+  const recent=new Map();
+  async function freeze(src) {
+    const response=await fetch(src,{credentials:'omit'});
+    if(!response.ok)throw Error();
+    const clip=await response.blob();
+    recent.set(src,clip);
+    if(recent.size>6)recent.delete(recent.keys().next().value);
+    const img=new Image();
+    img.src=URL.createObjectURL(clip);
+    try {
+      await img.decode();
+      const canvas=document.createElement('canvas');
+      canvas.width=img.naturalWidth;
+      canvas.height=img.naturalHeight;
+      canvas.getContext('2d').drawImage(img,0,0);
+      return canvas.toDataURL('image/webp',.9);
+    } finally { URL.revokeObjectURL(img.src); }
+  }
+  const waiting=new WeakMap();
+  const visible=new IntersectionObserver(rows=>{
+    for(const {target,isIntersecting} of rows)if(isIntersecting){
+      visible.unobserve(target);
+      waiting.get(target)?.();
+      waiting.delete(target);
+    }
+  });
+  function publicPhoto(p) {
+    if(!/^[a-f0-9]{32}\.webp$/.test(p.file))throw Error();
+    const pic={src:mediaURL(p.file),caption:p.caption};
+    if(p.motion){
+      if(!/^[a-f0-9]{32}\.mp4$/.test(p.motion))throw Error();
+      pic.motion=mediaURL(p.motion);
+    } else if(p.animated===true){
+      pic.animated=true;
+      let frozen;
+      pic.preview=image=>{
+        image.src='art/camera.svg';
+        const load=async()=>{
+          if(image.dataset.photo!==pic.src)return;
+          frozen ??= freeze(pic.src);
+          try {
+            const src=await frozen;
+            if(image.dataset.photo===pic.src)image.src=src;
+          }catch{frozen=null;}
+        };
+        if(image.loading==='lazy'){
+          waiting.set(image,load);
+        }else load();
+      };
+    }
+    return pic;
+  }
+
+  // One player shared by the print and its lightbox. A press previews the
+  // moment until release. The button gives a one-tap and keyboard alternative.
+  const tr=(en,zh)=>root.lang==='zh-CN'?zh:en;
+  const find=selector=>life.querySelector(selector);
+  const viewer=find('#photo-viewer');
+  let selected,player,hold;
+  function panel(image,large){
+    const stage=document.createElement('span');
+    stage.className='motion-stage';
+    image.before(stage);
+    stage.append(image);
+    const toggle=document.createElement('button');
+    toggle.type='button';
+    toggle.className='motion-toggle';
+    toggle.hidden=true;
+    (large ? stage : find('.memory-frame')).append(toggle);
+    const item={stage,toggle};
+    toggle.onclick=()=>player ? stop() : play(item);
+    let ignoreClick=false;
+    stage.addEventListener('pointerdown',event=>{
+      ignoreClick=false;
+      if(!selected || event.button!==0 || !event.isPrimary || event.target.closest('.motion-toggle,.motion-sound'))return;
+      clearHold();
+      const {pointerId,clientX,clientY}=event;
+      hold={pointerId,clientX,clientY,timer:setTimeout(()=>{
+        ignoreClick=true;
+        hold.playing=true;
+        if(!player)play(item);
+      },300)};
+    });
+    stage.addEventListener('pointermove',event=>{
+      if(hold?.pointerId===event.pointerId &&
+          Math.hypot(event.clientX-hold.clientX,event.clientY-hold.clientY)>12)clearHold();
+    });
+    stage.addEventListener('pointerleave',event=>{
+      if(event.pointerType==='mouse' && hold?.pointerId===event.pointerId)clearHold();
+    });
+    stage.addEventListener('contextmenu',event=>{if(selected)event.preventDefault()});
+    stage.addEventListener('click',event=>{
+      if(!selected || event.target.closest('button.motion-toggle,button.motion-sound'))return;
+      if(ignoreClick){event.preventDefault();event.stopPropagation();ignoreClick=false;}
+      else if(large)toggle.click();
+    });
+    return item;
+  }
+  const print=panel(find('.memory-photo'),false);
+  const zoom=panel(find('.large-photo'),true);
+  const sound=document.createElement('button');
+  sound.type='button';
+  sound.className='motion-sound';
+  sound.hidden=true;
+  sound.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="silent" d="m16 10 5 5m-5 0 5-5"/><path class="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>';
+  zoom.stage.append(sound);
+  sound.onclick=()=>{
+    if(!player)return play(zoom,true);
+    player.muted=!player.muted;
+    showSound(!player.muted);
+  };
+  function showSound(on){
+    sound.setAttribute('aria-pressed',String(on));
+    sound.title=tr('Sound','声音');
+    sound.setAttribute('aria-label',sound.title);
+  }
+  function mark(item,state=''){
+    const {toggle,stage}=item;
+    const active=state==='playing'||state==='loading';
+    stage.classList.toggle('is-playing',state==='playing');
+    toggle.dataset.state=state;
+    const kind=selected?.motion ? tr('LIVE','实况') : tr('GIF','动图');
+    toggle.textContent=state==='error' ? tr('Retry','重试') : kind;
+    toggle.title=state==='error' ? tr('Playback failed. Tap to retry.','播放失败，点按重试。') :
+      active ? tr('Stop','停止播放') : tr('Tap to play or hold the photo','点按播放，或长按照片');
+    toggle.setAttribute('aria-label',kind+' · '+toggle.title);
+  }
+  function clearHold(){
+    if(!hold)return;
+    clearTimeout(hold.timer);
+    if(hold.playing)stop();
+    hold=null;
+  }
+  function stop(failed=false){
+    if(!player)return;
+    const media=player;
+    player=null;
+    const item=media.parentNode===zoom.stage ? zoom : print;
+    media.remove();
+    if(media instanceof HTMLVideoElement){
+      media.pause();
+      media.removeAttribute('src');
+      media.load();
+    }else if(media.src.startsWith('blob:'))URL.revokeObjectURL(media.src);
+    mark(item,failed?'error':'');
+    showSound(false);
+  }
+  function play(item,audible=false){
+    if(!selected || player)return;
+    const media=player=selected.motion ? document.createElement('video') : new Image();
+    const ready=()=>{if(player===media)mark(item,'playing')};
+    const fail=()=>{if(player===media)stop(true)};
+    media.className='motion-clip';
+    media.setAttribute('aria-hidden','true');
+    media.onerror=fail;
+    mark(item,'loading');
+    item.stage.append(media);
+    if(selected.motion){
+      media.playsInline=true;
+      media.muted=!audible;
+      media.disablePictureInPicture=true;
+      media.onplaying=ready;
+      media.onended=()=>{if(player===media)stop()};
+      media.src=selected.motion;
+      showSound(audible);
+      media.play().catch(fail);
+    }else{
+      const clip=recent.get(selected.src);
+      media.alt='';
+      media.onload=ready;
+      media.src=clip ? URL.createObjectURL(clip) : selected.src;
+    }
+  }
+  function reset(){clearHold();stop();}
+  // Changing stories replaces thumbnail elements. Release the previous set.
+  life.addEventListener('life:show',()=>{
+    visible.disconnect();
+    for(const image of life.querySelectorAll('.motion-thumb img')){
+      if(waiting.has(image))visible.observe(image);
+    }
+  });
+  life.addEventListener('life:photo',({detail})=>{
+    reset();
+    selected=(detail.motion||detail.animated) ? detail : null;
+    for(const item of [print,zoom]){
+      item.toggle.hidden=!selected;
+      item.stage.classList.toggle('has-motion',!!selected);
+      mark(item);
+    }
+    sound.hidden=!selected?.motion;
+    showSound(false);
+  });
+  for(const type of ['pointercancel','pointerup']){
+    document.addEventListener(type,event=>{if(hold?.pointerId===event.pointerId)clearHold()},true);
+  }
+  viewer.addEventListener('close',reset);
+  document.addEventListener('viewchange',reset);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
+  window.addEventListener('pagehide',reset);
+
   let fetching=false,revision='empty',last=0;
   async function refresh(force=false){
     if (root.dataset.view!=='pixel' || fetching || (!force && Date.now()-last<30000)) return;
@@ -238,10 +452,7 @@
       if(!Array.isArray(state.entries)||typeof state.revision!=='string')throw Error();
       if (revision!==state.revision) {
         const entries=state.entries.map(e=>({date:e.date,title:e.title,story:e.story,
-          photos:e.photos.map(p=>{
-            if(!/^[a-f0-9]{32}\.webp$/.test(p.file))throw Error();
-            return {src:host+'/api/life?action=photo&file='+p.file,caption:p.caption};
-          })}));
+          photos:e.photos.map(publicPhoto)}));
         life.dispatchEvent(new CustomEvent('life:refresh',{detail:{entries}}));
         revision=state.revision;
       }

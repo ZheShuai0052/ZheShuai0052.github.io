@@ -421,6 +421,52 @@ html:has(#photo-viewer[open]){overflow:hidden}
 #life-author:hover,#life-author:focus-visible{color:var(--red)}
 #life-author svg{width:15px;height:15px}
 #life-retry{font-size:13px;margin:0 0 12px}
+/* Motion controls live on the image. Keep the caption and swipe target intact. */
+.motion-stage{position:relative;display:block}
+.motion-stage.has-motion,.motion-stage.has-motion img{
+  touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;
+}
+.motion-stage .motion-clip{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0
+}
+#photo-viewer .motion-stage.has-motion{cursor:pointer}
+#photo-viewer .motion-clip{max-height:none;object-fit:contain}
+.motion-stage.is-playing .motion-clip{opacity:1}
+.motion-stage.is-playing :is(.memory-photo,.large-photo){opacity:0}
+#life .motion-toggle,#photo-viewer .motion-sound{
+  display:flex;align-items:center;justify-content:center;gap:7px;position:absolute;z-index:1;
+  left:18px;top:15px;width:auto;height:36px;padding:0 11px;white-space:nowrap;
+  font:700 12px/1 var(--mono),"Microsoft YaHei",sans-serif;letter-spacing:.035em;
+  border:1px solid #ffffff68;border-radius:6px;background:#14131adc;color:#fffaf0;
+  box-shadow:0 2px 0 #13112059;touch-action:manipulation
+}
+#life .motion-toggle:before,#photo-viewer .motion-sound:before{
+  content:"";position:absolute;inset:-5px
+}
+#life .motion-toggle:after{
+  content:"";order:-1;box-sizing:border-box;width:15px;height:15px;border:1px solid currentColor;
+  background:currentColor;box-shadow:inset 0 0 0 3px #171520;border-radius:50%;outline:1px dotted currentColor;outline-offset:2px
+}
+#life .motion-toggle:is(:hover,:focus-visible),#photo-viewer .motion-sound:is(:hover,:focus-visible),#life .motion-toggle[data-state=playing]{
+  background:#15131e;color:#ffda66;text-decoration:none;border-color:currentColor
+}
+#life .motion-toggle:focus-visible,#photo-viewer .motion-sound:focus-visible{outline:2px solid #ffda66;outline-offset:2px}
+#life .motion-toggle[data-state=loading]:after{color:#ffda66;border-right-color:transparent;background:transparent;border-width:2px}
+@media(prefers-reduced-motion:no-preference){
+  #life .motion-toggle[data-state=loading]:after{animation:motion-loading .85s steps(10) infinite}
+  @keyframes motion-loading{to{transform:rotate(360deg)}}
+}
+#life .motion-toggle[data-state=playing]:after{border-radius:3px;outline:none}
+#life #photo-viewer .motion-toggle{left:10px;top:10px}
+#photo-viewer .motion-sound{left:auto;right:10px;top:10px;width:38px;padding:0}
+#photo-viewer .motion-sound svg{width:21px;height:21px}
+.motion-sound[aria-pressed=true] .silent,.motion-sound[aria-pressed=false] .audible{display:none}
+.motion-thumb{position:relative}
+.motion-thumb:after{
+  content:"";position:absolute;bottom:7px;right:7px;width:7px;height:7px;border-radius:50%;
+  background:white;box-shadow:0 0 0 2px #15131e,0 0 0 3px white,0 0 2px 4px #15131eb3
+}
+.motion-thumb img{min-height:1px}
 @media(max-width:540px){
  #life .section-head{display:grid;grid-template-columns:1fr auto;gap:2px 8px}
  #life-author{grid-column:1 / -1;grid-row:2;justify-self:end;font-size:12px;padding:0}
