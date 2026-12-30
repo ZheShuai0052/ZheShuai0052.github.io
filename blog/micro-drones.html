@@ -8,32 +8,36 @@
   <meta name="author" content="Zhe SHUAI">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://zheshuai0052.github.io/blog/micro-drones.html">
-  <link rel="icon" type="image/svg+xml" href="../art/bot.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
   <link rel="alternate" type="application/rss+xml" href="feed.xml" title="Zhe SHUAI · Blog">
-  <link rel="stylesheet" href="../home.css">
-  <script src="../home.js"></script>
-  <link id="pixel-style" rel="stylesheet" href="../pixel.css">
-  <link rel="stylesheet" href="../switch.css">
-  <script src="../switch.js"></script>
-  <script defer src="../world.js"></script>
+  <link rel="stylesheet" href="../home.css?v=5c8cf8311dc4">
+  <script src="../home.js?v=e903e962ea1c"></script>
+  <link id="pixel-style" rel="stylesheet" href="../pixel.css?v=647f9344047f">
+  <link rel="stylesheet" href="../switch.css?v=69f308392d20">
+  <script src="../switch.js?v=ff4fb22fefe0"></script>
+  <script defer src="../world.js?v=0ce982da0299"></script>
 </head>
 <body>
-  <button type="button" role="switch" id="view-switch" aria-checked="true" aria-label="Pixel view">
+  <button type="button" role="switch" id="view-switch" aria-checked="false" aria-label="Pollux">
     <span class="switch-track" aria-hidden="true">
       <span class="switch-thumb"></span>
       <span class="switch-option professional-option">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
-          <rect x="2" y="7" width="20" height="14" rx="3"/>
-          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12c5 2 15 2 20 0M12 12v3"/>
+        <svg class="castor-glyph" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+          <path d="M10 1c1.1 7.9 1.9 9.5 9.5 11C12 13.1 11.1 15 10 23c-1.3-7.9-2.1-9.6-10-11C7.8 10.6 8.7 9 10 1Z"/>
+          <path d="M19 0l1.2 3.6L24 5l-3.8 1.2L19 10l-1.3-3.8L14 5l3.7-1.4zM20 15l1 2.8 2.8 1-2.8 1-1 3-1-3-3-1 3-1z"/>
         </svg>
-        <span class="en" lang="en">Pro<span class="full-label">fessional</span></span><span class="zh" lang="zh-CN">专业版</span>
+        <span>Castor</span>
       </span>
       <span class="switch-option pixel-option">
-        <svg viewBox="0 0 24 16" class="gamepad" fill="currentColor" stroke="none" shape-rendering="crispEdges">
-          <path fill-rule="evenodd" d="M4 0h5v2h6V0h5v2h2v4h2v8h-2v2h-4v-2h-2v-2H8v2H6v2H2v-2H0V6h2V2h2zM5 4v2H3v2h2v2h2V8h2V6H7V4zm13 0v2h2V4zm-3 3v2h2V7z"/>
+        <svg class="pollux-glyph" viewBox="0 0 20 20" fill="currentColor" stroke="none" shape-rendering="crispEdges">
+          <path d="M9 0h2v4h2v3h3v2h4v2h-4v2h-3v3h-2v4H9v-4H7v-3H4v-2H0V9h4V7h3V4h2zM2 2h2v2H2zm14 0h2v2h-2zM2 16h2v2H2zm14 0h2v2h-2z"/>
         </svg>
-        <span class="en" lang="en">Pixel</span><span class="zh" lang="zh-CN">像素版</span>
+        <span>Pollux</span>
       </span>
+    </span>
+    <span class="twin-hint" aria-hidden="true">
+      <span class="en" lang="en">Gemini · Castor for research, Pollux for games &amp; life</span>
+      <span class="zh" lang="zh-CN">双子座的两颗星 · 左边看研究，右边玩游戏、翻相册</span>
     </span>
   </button>
   <canvas id="cursor-trail" aria-hidden="true"></canvas>

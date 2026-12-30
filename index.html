@@ -6,35 +6,42 @@
   <title>Zhe SHUAI</title>
   <meta name="description" content="Zhe Shuai studies embodied AI at Shanghai Jiao Tong University and the University of Hong Kong, working on aerial photography agents and Robot-Use Agents.">
   <meta name="author" content="Zhe Shuai">
-  <meta name="theme-color" content="#141315">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Zhe SHUAI">
   <meta property="og:image" content="assets/zhe-shuai-portrait.webp">
-  <link rel="icon" type="image/svg+xml" href="art/bot.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="alternate" type="application/rss+xml" href="blog/feed.xml" title="Zhe SHUAI · Blog">
-  <link rel="stylesheet" href="home.css">
-  <script src="home.js"></script>
-  <link id="pixel-style" rel="stylesheet" href="pixel.css">
-  <link rel="stylesheet" href="switch.css">
-  <script src="switch.js"></script>
-  <script defer src="world.js"></script>
+  <link rel="stylesheet" href="home.css?v=5c8cf8311dc4">
+  <script src="home.js?v=e903e962ea1c"></script>
+  <link rel="stylesheet" href="arcade.css?v=34526a6fba5c">
+  <script defer src="arcade.js?v=dbf94d014b48"></script>
+  <script defer src="life.js?v=2988af1c75f2"></script>
+  <link id="pixel-style" rel="stylesheet" href="pixel.css?v=647f9344047f">
+  <link rel="stylesheet" href="switch.css?v=69f308392d20">
+  <script src="switch.js?v=ff4fb22fefe0"></script>
+  <script defer src="world.js?v=0ce982da0299"></script>
 </head>
 <body>
-  <button type="button" role="switch" id="view-switch" aria-checked="true" aria-label="Pixel view">
+  <button type="button" role="switch" id="view-switch" aria-checked="false" aria-label="Pollux">
     <span class="switch-track" aria-hidden="true">
       <span class="switch-thumb"></span>
       <span class="switch-option professional-option">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
-          <rect x="2" y="7" width="20" height="14" rx="3"/>
-          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12c5 2 15 2 20 0M12 12v3"/>
+        <svg class="castor-glyph" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+          <path d="M10 1c1.1 7.9 1.9 9.5 9.5 11C12 13.1 11.1 15 10 23c-1.3-7.9-2.1-9.6-10-11C7.8 10.6 8.7 9 10 1Z"/>
+          <path d="M19 0l1.2 3.6L24 5l-3.8 1.2L19 10l-1.3-3.8L14 5l3.7-1.4zM20 15l1 2.8 2.8 1-2.8 1-1 3-1-3-3-1 3-1z"/>
         </svg>
-        <span class="en" lang="en">Pro<span class="full-label">fessional</span></span><span class="zh" lang="zh-CN">专业版</span>
+        <span>Castor</span>
       </span>
       <span class="switch-option pixel-option">
-        <svg viewBox="0 0 24 16" class="gamepad" fill="currentColor" stroke="none" shape-rendering="crispEdges">
-          <path fill-rule="evenodd" d="M4 0h5v2h6V0h5v2h2v4h2v8h-2v2h-4v-2h-2v-2H8v2H6v2H2v-2H0V6h2V2h2zM5 4v2H3v2h2v2h2V8h2V6H7V4zm13 0v2h2V4zm-3 3v2h2V7z"/>
+        <svg class="pollux-glyph" viewBox="0 0 20 20" fill="currentColor" stroke="none" shape-rendering="crispEdges">
+          <path d="M9 0h2v4h2v3h3v2h4v2h-4v2h-3v3h-2v4H9v-4H7v-3H4v-2H0V9h4V7h3V4h2zM2 2h2v2H2zm14 0h2v2h-2zM2 16h2v2H2zm14 0h2v2h-2z"/>
         </svg>
-        <span class="en" lang="en">Pixel</span><span class="zh" lang="zh-CN">像素版</span>
+        <span>Pollux</span>
       </span>
+    </span>
+    <span class="twin-hint" aria-hidden="true">
+      <span class="en" lang="en">Gemini · Castor for research, Pollux for games &amp; life</span>
+      <span class="zh" lang="zh-CN">双子座的两颗星 · 左边看研究，右边玩游戏、翻相册</span>
     </span>
   </button>
   <canvas id="cursor-trail" aria-hidden="true"></canvas>
@@ -44,7 +51,7 @@
       <div class="topbar">
         <a class="mark" href="#top" aria-label="Zhe SHUAI"><img class="sprite pixel-only" src="art/bot.svg" alt="" aria-hidden="true"><span class="pixel-only wordmark">Zhe<span class="extension">.exe</span></span><span class="pro-only wordmark">Zhe SHUAI</span><span class="initials">ZS</span></a>
         <p class="tagline"><span lang="en" class="en">Embodied AI</span><span lang="zh-CN" class="zh">具身智能</span></p>
-        <nav id="navigation" aria-label="Sections"><div class="nav-half"><a href="#top"><span lang="en" class="en">About</span><span lang="zh-CN" class="zh">简介</span></a><a href="#news"><span lang="en" class="en">News</span><span lang="zh-CN" class="zh">动态</span></a><a href="#papers"><span lang="en" class="en"><span class="pro-only">Publications</span><span class="pixel-only">Papers</span></span><span lang="zh-CN" class="zh">论文</span></a><a href="#work"><span lang="en" class="en"><span class="pro-only">Research Projects</span><span class="pixel-only">Projects</span></span><span lang="zh-CN" class="zh">研究项目</span></a></div><div class="nav-half"><a href="#education"><span lang="en" class="en">Education</span><span lang="zh-CN" class="zh">教育</span></a><a href="#honors"><span lang="en" class="en"><span class="pro-only">Honors &amp; Awards</span><span class="pixel-only">Awards</span></span><span lang="zh-CN" class="zh">荣誉与奖项</span></a><a href="#experience"><span lang="en" class="en">Experience</span><span lang="zh-CN" class="zh">经历</span></a><a href="#blog"><span lang="en" class="en">Blog</span><span lang="zh-CN" class="zh">博客</span></a></div>
+        <nav id="navigation" aria-label="Sections"><div class="nav-half"><a href="#top"><span lang="en" class="en">About</span><span lang="zh-CN" class="zh">简介</span></a><a class="pixel-only life-link" href="#life"><span class="en" lang="en">Life</span><span class="zh" lang="zh-CN">生活</span></a><a href="#news"><span lang="en" class="en">News</span><span lang="zh-CN" class="zh">动态</span></a><a href="#papers"><span lang="en" class="en"><span class="pro-only">Publications</span><span class="pixel-only">Papers</span></span><span lang="zh-CN" class="zh">论文</span></a><a href="#work"><span lang="en" class="en"><span class="pro-only">Research Projects</span><span class="pixel-only">Projects</span></span><span lang="zh-CN" class="zh">研究项目</span></a></div><div class="nav-half"><a href="#education"><span lang="en" class="en">Education</span><span lang="zh-CN" class="zh">教育</span></a><a href="#honors"><span lang="en" class="en"><span class="pro-only">Honors &amp; Awards</span><span class="pixel-only">Awards</span></span><span lang="zh-CN" class="zh">荣誉与奖项</span></a><a href="#experience"><span lang="en" class="en">Experience</span><span lang="zh-CN" class="zh">经历</span></a><a href="#blog"><span lang="en" class="en">Blog</span><span lang="zh-CN" class="zh">博客</span></a></div>
         </nav>
         <div class="rail-footer">
         <a class="cv-link" href="cv.html"><span lang="en" class="en">Curriculum vitae</span><span lang="zh-CN" class="zh">在线简历</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -62,16 +69,22 @@
         <canvas id="vista" aria-hidden="true"></canvas>
         <div class="world">
         <div class="intro">
-          <div class="eyeline"><span aria-hidden="true" class="hearts"><img class="sprite" src="art/heart.svg" alt="" aria-hidden="true"><img class="sprite" src="art/heart.svg" alt="" aria-hidden="true"><img class="sprite" src="art/heart.svg" alt="" aria-hidden="true"></span><span class="en" lang="en">Embodied AI</span><span class="zh" lang="zh-CN">具身智能</span></div>
+          <div class="eyeline"><span aria-hidden="true" class="hearts"><img class="sprite" src="art/heart.svg" alt="" aria-hidden="true"><img class="sprite" src="art/heart.svg" alt="" aria-hidden="true"><img class="sprite" src="art/heart.svg" alt="" aria-hidden="true"></span><span class="en" lang="en">Gemini</span><span class="zh" lang="zh-CN">双子座</span> · ISFJ</div>
           <h1 id="name">Zhe SHUAI</h1>
-          <div class="bio">
+          <div class="bio pro-only">
             <p class="en" lang="en">I’m an undergraduate at <a href="https://www.sjtu.edu.cn/">Shanghai Jiao Tong University</a>, studying Computer Science and Technology alongside Architecture. I currently work as a research assistant at the <a href="https://www.hku.hk/">University of Hong Kong</a> (HKU) with Prof. Yanchao Yang.</p>
             <p class="zh" lang="zh-CN">我是<a href="https://www.sjtu.edu.cn/">上海交通大学</a>本科生，同时学习计算机科学与技术和建筑学。目前我在<a href="https://www.hku.hk/">香港大学</a>担任研究助理，跟随 Yanchao Yang 教授开展研究。</p>
             <div id="research"></div>
             <p class="en" lang="en">My research focuses on <strong>embodied AI</strong>. I’m building a <a href="#photography">drone photography agent</a> and studying how <a href="#rua-svg">Robot-Use Agents (RUA)</a> can learn from SVG paths.</p>
             <p class="zh" lang="zh-CN">我的研究方向是<strong>具身智能</strong>。目前我在开发<a href="#photography">自主航拍智能体</a>，同时研究如何把机器人示范轨迹表示为 SVG，供 <a href="#rua-svg">Robot-Use Agents（RUA）</a>学习。</p>
           </div>
-          <div class="hero-actions">
+          <div class="pixel-only pollux-bio">
+  <p class="en" lang="en">I study computer science and architecture at <a href="https://www.sjtu.edu.cn/">Shanghai Jiao Tong University</a>. At the <a href="https://www.hku.hk/">University of Hong Kong</a>, I work on embodied AI, from <a href="#photography">camera drones</a> to <a href="#rua-svg">robots that draw their next move</a>.</p>
+  <p class="zh" lang="zh-CN">我在<a href="https://www.sjtu.edu.cn/">上海交通大学</a>学计算机和建筑，在<a href="https://www.hku.hk/">香港大学</a>做具身智能研究。我想让<a href="#photography">无人机学会取景</a>，让<a href="#rua-svg">机器人画出下一步怎么走</a>。</p>
+  <p class="en" lang="en">I borrowed two stars from Gemini. <strong class="blue-twin">Castor</strong> is the part of me that checks the flight path twice. <strong class="red-twin">Pollux</strong> is already at the door, drone in hand.</p>
+  <p class="zh" lang="zh-CN">我向双子座借了两颗星。蓝色的 <strong class="blue-twin">Castor</strong> 是我把航线反复检查两遍的那一面。红色的 <strong class="red-twin">Pollux</strong> 呢？早就抱着无人机，在门口等着出发了。</p>
+</div>
+<div class="hero-actions">
             <a class="button primary cv-link" href="cv.html"><img class="sprite pixel-only" src="art/paper.svg" alt="" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg><span lang="en" class="en">View CV</span><span lang="zh-CN" class="zh">在线简历</span></a>
             <div class="social">
               <a href="https://github.com/ZheShuai0052" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="solid"><path d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.4 1a2.4 2.4 0 0 1 .7-1.5c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1a4.5 4.5 0 0 1 1.2 3.1c0 4.4-2.7 5.4-5.3 5.7.4.3.8 1.1.8 2.1v3.1c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
@@ -82,7 +95,7 @@
         </div>
         <div class="stage">
           <a class="island figure" href="assets/zhe-shuai-portrait.webp" aria-label="View portrait of Zhe Shuai" title="View portrait">
-            <img class="character" src="art/island.png" width="1391" height="1131" fetchpriority="high" alt="Zhe Shuai">
+            <img class="character" src="art/island.png" width="1391" height="1131" loading="lazy" alt="Zhe Shuai">
           </a>
           <div id="flight" aria-hidden="true"><div class="drone"><img class="sprite" src="art/drone.svg" alt="" aria-hidden="true"><i></i><i></i></div></div>
           <button class="coin coin-1" aria-label="Collect coin 1"><img class="sprite" src="art/coin.svg" alt="" aria-hidden="true"></button><button class="coin coin-2" aria-label="Collect coin 2"><img class="sprite" src="art/coin.svg" alt="" aria-hidden="true"></button><button class="coin coin-3" aria-label="Collect coin 3"><img class="sprite" src="art/coin.svg" alt="" aria-hidden="true"></button>
@@ -91,6 +104,62 @@
           <span class="sr-only" id="score" role="status"></span>
         </div></div><figure class="hero-visual"><img src="assets/zhe-shuai-portrait.webp" width="933" height="1400" fetchpriority="high" alt="Zhe Shuai"></figure>
       </section>
+      <div class="pixel-only play-deck">
+  <div class="play-inner">
+    <div class="play-title">
+      <svg viewBox="0 0 25 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#f7e5bf" d="M11 8h3v7h-3zM2 15h21v2h2v5H0v-5h2Z"/><path fill="#afa3a2" d="M0 19h25v4H0z"/><path fill="#fa3845" d="M10 0h5v1h2v2h1v5h-2v2H9V9H7V3h1V1h2zM18 13h4v2h-4zM3 13h4v2H3z"/><path fill="#ffbd8e" d="M9 3h4V2h-3v4H9Z"/><path fill="#3a303b" d="M3 20h7v2H3zM20 20h2v2h-2z"/></svg>
+      <span class="en">Arcade</span><span class="zh">街机厅</span>
+    </div>
+    <button type="button" class="game-key" data-game="drone" aria-haspopup="dialog">
+      <img src="art/drone.svg" width="45" alt="">
+      <span><span class="en">Sky Circuit</span><span class="zh">云端巡航</span><small><span class="en">Fly the drone</span><span class="zh">驾驶无人机收集金币</span></small></span>
+      <i aria-hidden="true"></i>
+    </button>
+    <button type="button" class="game-key" data-game="robot" aria-haspopup="dialog">
+      <img src="art/bot.svg" width="40" alt="">
+      <span><span class="en">Rooftop Relay</span><span class="zh">屋顶接力</span><small><span class="en">Run &amp; jump</span><span class="zh">机器人跳跃闯关</span></small></span>
+      <i aria-hidden="true"></i>
+    </button>
+    <button type="button" class="lucky-six">
+      <span class="en sr-only">Lucky sixes · coin shower</span><span class="zh sr-only">三个六 · 来一场金币雨</span>
+      <img src="art/coin.svg" alt=""><span aria-hidden="true"><span>× </span>666</span>
+    </button>
+  </div>
+</div>
+<section class="pixel-only" id="life" aria-labelledby="life-title">
+  <div class="section-head">
+    <h2 id="life-title"><img class="section-icon" src="art/camera.svg" alt=""><span class="en">Life</span><span class="zh">生活相册</span></h2>
+    <div class="story-nav">
+      <button type="button" class="previous-story"><span class="sr-only en">Previous story</span><span class="sr-only zh">上一篇故事</span></button>
+      <span id="story-page"></span>
+      <button type="button" class="next-story"><span class="sr-only en">Next story</span><span class="sr-only zh">下一篇故事</span></button>
+    </div>
+  </div>
+  <div class="postcard">
+    <div class="memory-frame">
+      <button class="print-picture" type="button" aria-haspopup="dialog">
+        <img class="memory-photo" width="1536" height="1024" decoding="async" alt="">
+        <span class="print-foot"><span id="image-note"></span><span class="film-code" aria-hidden="true"></span></span>
+      </button>
+      <div class="photo-roll"></div>
+    </div>
+    <div class="memory-text">
+      <div class="year-line" role="group"></div>
+      <div class="chapter-copy" aria-live="polite" aria-atomic="true"><span class="chapter-location"></span><h3></h3><p></p></div>
+      <div class="scene-picker" role="group"></div>
+    </div>
+  </div>
+  <dialog id="photo-viewer">
+    <div class="lightbox-head"><span></span><button type="button" class="close-photo">×</button></div>
+    <img class="large-photo" alt="">
+    <div class="lightbox-bottom">
+      <button type="button" class="previous-photo">←</button>
+      <p></p>
+      <button type="button" class="next-photo">→</button>
+    </div>
+  </dialog>
+</section>
+<script type="application/json" id="life-data">[]</script>
       <section id="news">
         <div class="section-head"><h2><img class="section-icon" src="art/star.svg" alt="" aria-hidden="true"><span lang="en" class="en">News</span><span lang="zh-CN" class="zh">近期动态</span></h2></div>
         <ul class="news">

@@ -32,6 +32,7 @@
       const atEnd = innerHeight + scrollY >= root.scrollHeight - 2;
       let current = entries[0][0];
       for (const [link,section] of entries) {
+        if(!section.getClientRects().length)continue;
         const top = section.getBoundingClientRect().top;
         if (top <= 115 || atEnd) current = link;
         if (atEnd && location.hash === link.hash && top >= 0) break;

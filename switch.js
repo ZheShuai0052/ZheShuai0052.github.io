@@ -1,15 +1,14 @@
 // One document keeps the reading position, expanded papers and language intact.
 (() => {
   const root = document.documentElement;
-  const key = 'zhe-dual-view';
   const pixelStyle = document.getElementById('pixel-style');
   const requested = new URLSearchParams(location.search).get('view');
-  let remembered;
-  try { remembered = localStorage.getItem(key); } catch {}
-  const initial = ['professional', 'pixel'].includes(requested) ? requested : remembered;
   const isPixel = () => root.dataset.view === 'pixel';
-  root.dataset.view = initial === 'professional' ? 'professional' : 'pixel';
-  pixelStyle.disabled = !isPixel();
+  // A fresh visit always begins with Castor, including for past Pollux visitors.
+  root.dataset.view = requested === 'pixel' ? 'pixel' : 'professional';
+  // Keep the stylesheet loaded. Re-enabling a disabled external link can
+  // otherwise apply it a frame after the browser restores the anchor.
+  pixelStyle.media = isPixel() ? 'all' : 'not all';
 
   document.addEventListener('DOMContentLoaded', () => {
     const byId = id => document.getElementById(id);
@@ -27,9 +26,9 @@
 
     function describe() {
       const zh = root.lang === 'zh-CN';
-      control.setAttribute('aria-label', zh ? '像素版' : 'Pixel view');
-      control.title = zh ? '向左滑动切换到专业版，向右滑动切换到像素版' :
-        'Slide left for Professional or right for Pixel';
+      control.setAttribute('aria-label', zh ? 'Pollux 游戏与生活' : 'Pollux games and life');
+      control.setAttribute('aria-description', zh ? '左滑到 Castor 看研究，右滑到 Pollux 玩游戏、翻相册' :
+        'Slide left for Castor and research, right for Pollux with games and photos.');
     }
     new MutationObserver(describe).observe(root, {attributeFilter:['lang'], attributes:true});
     describe();
@@ -37,7 +36,8 @@
     function sync() {
       const pixel = isPixel();
       control.setAttribute('aria-checked', String(pixel));
-      pixelStyle.disabled = !pixel;
+      const media = pixel ? 'all' : 'not all';
+      if (pixelStyle.media !== media) pixelStyle.media = media;
       if (header) {
         header.className = pixel ? 'mast' : 'rail';
         if (pixel) station.querySelector('p').before(contact);
@@ -65,19 +65,40 @@
       if (!control.contains(e.target)) pending = null;
     });
 
+    // Translations hide whole paragraphs. Hold the section steady while the
+    // browser reflows them, including when a photo or a year just had focus.
+    byId('lang')?.addEventListener('click', () => {
+      if(!header || !scrollY)return;
+      const current = [...document.querySelectorAll('main > section')]
+        .filter(s => s.getClientRects().length && s.getBoundingClientRect().top <= 116).at(-1);
+      if (!current) return;
+      const top=current.getBoundingClientRect().top;
+      root.classList.add('changing-view');
+      requestAnimationFrame(()=>{
+        scrollBy({top:current.getBoundingClientRect().top-top,behavior:'instant'});
+        root.classList.remove('changing-view');
+      });
+    }, true);
+
     // Re-anchor on a visible item, including when a hash no longer matches
     // because the reader has manually scrolled beyond the original target.
     function mark() {
-      if (pending && pending.until > performance.now() && location.hash === pending.hash) {
+      if (pending && pending.hash !== '#life' && pending.until > performance.now() && location.hash === pending.hash) {
         const anchor = byId(pending.hash.slice(1));
         if (anchor) return () => anchor.scrollIntoView({block:'start',behavior:'instant'});
       }
+      const life = byId('life');
+      if (isPixel() && life && ((pending?.hash === '#life' && pending.until>performance.now())
+          || (life.getBoundingClientRect().top < (location.hash==='#life' ? innerHeight : 120)
+              && life.getBoundingClientRect().bottom > 90))) {
+        return () => scrollTo({top:0,behavior:'instant'});
+      }
       if (scrollY < 4) return () => scrollTo({top:0,behavior:'instant'});
       const nodes = [...document.querySelectorAll(
-        'main>section, main>.post-meta, .post-body>* , .news li, .publication, #work article, .timeline li, .awards li, .posts li, main>footer'
+        'main>section, main>.post-meta, .post-body>h1, .post-body>div>*, .news li, .publication, #work article, .timeline li, .awards li, .posts li, main>footer'
       )];
       const line = 116;
-      const item = nodes.filter(el => el.getBoundingClientRect().top <= line).at(-1);
+      const item = nodes.filter(el => el.getClientRects().length && el.getBoundingClientRect().top <= line).at(-1);
       if (!item) return () => {};
       const rect = item.getBoundingClientRect();
       const offset = Math.max(0, line - rect.top);
@@ -98,25 +119,41 @@
       };
     }
 
+    let restoreFrame;
     function select(pixel) {
       if (pixel === isPixel()) return;
+      cancelAnimationFrame(restoreFrame);
       const restore = mark();
       root.classList.add('changing-view');
       root.dataset.view = pixel ? 'pixel' : 'professional';
       sync();
-      try { localStorage.setItem(key, root.dataset.view); } catch {}
-      // Carry the edition explicitly on shareable URLs, even without storage.
+      // Keep explicit links and return trips, never write the view to localStorage.
       const url = new URL(location.href);
       url.searchParams.set('view', root.dataset.view);
+      if (!pixel && url.hash === '#life') {url.hash = 'top';pending=null}
       try { history.replaceState(history.state, '', url); } catch {}
-      restore();
       document.dispatchEvent(new Event('viewchange'));
-      requestAnimationFrame(() => {
+      restore();
+      restoreFrame = requestAnimationFrame(() => {
         restore();
         root.classList.remove('changing-view');
       });
       if (!reduced.matches && document.querySelector('main').animate) {
-        document.querySelector('main').animate([{opacity:.73},{opacity:1}],{duration:200,easing:'ease-out'});
+        document.querySelector('main').animate([{opacity:.72},{opacity:1}],{duration:235,easing:'ease-out'});
+        if (pixel) {
+          const orb = control.getBoundingClientRect();
+          for(let i=0;i<12;i++){
+            const point=document.createElement('i');
+            point.className='star-dust';
+            point.style.cssText='top:'+orb.bottom+'px;left:'+(orb.left+orb.width*.74)+'px;color:'+['#ff494b','#ffbf34','#509cff'][i%3];
+            document.body.append(point);
+            const angle=Math.PI*(i+.5)/12,r=55+(i%3)*32;
+            const anim=point.animate([{transform:'scale(.5)'},{opacity:1,offset:.22},
+              {transform:'translate('+Math.round(Math.cos(angle)*r*1.4)+'px,'+Math.round(Math.sin(angle)*r)+'px) scale(.2)',opacity:0}],
+              {duration:500+i*15,easing:'cubic-bezier(.18,.55,.45,.98)'});
+            anim.onfinish=anim.oncancel=()=>point.remove();
+          }
+        }
       }
     }
 
